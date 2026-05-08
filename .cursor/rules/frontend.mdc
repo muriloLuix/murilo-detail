@@ -1,0 +1,106 @@
+# Regras de Frontend (Blade + Tailwind) — Murilo Detail
+
+## Objetivo do frontend
+- Entregar uma landing page **rápida**, **indexável** e **orientada a conversão local** (Curitiba e região).
+- Gerar **leads via WhatsApp** com fricção mínima: CTA claro, sempre visível e com mensagem pré-preenchida.
+
+## Stack e restrições
+- **Blade obrigatório** (views e componentes Blade).
+- **Tailwind obrigatório** (100% do styling).
+- JS mínimo; **preferir HTML nativo**:
+  - FAQ: usar `<details>/<summary>` (sem JS).
+  - Elementos interativos simples: considerar Alpine.js apenas se não houver alternativa nativa.
+- Proibido UI “pesada”: sliders/carrosséis de galeria, libs de animação, popups intrusivos.
+
+## Direção visual (marca)
+- Paleta:
+  - Preto `#000000` (fundo/estrutura)
+  - Branco `#FFFFFF` (texto/base)
+  - Dourado suave `#C8A96A` (destaque/CTA/ícones)
+- Estilo:
+  - Minimalista, elegante, alto contraste
+  - Espaçamento generoso e hierarquia visual clara
+  - Evitar gradientes chamativos e sombras exageradas
+- Tipografia:
+  - Poucos pesos; evitar carregar várias fontes/pesos
+  - Títulos com tracking/leading consistentes para leitura mobile
+  - **Fontes obrigatórias (fixo no projeto)**:
+    - Textos gerais: **Montserrat** (default `font-sans`)
+    - Títulos/headlines: **Bricolage Grotesque** (usar `font-[family-name:var(--font-display)]`)
+  - Importação obrigatória no `<head>` via Google Fonts (ou equivalente), com `preconnect` e `display=swap`
+
+## Estrutura obrigatória da landing (ordem recomendada)
+1) **Hero** (acima da dobra)
+   - H1 único com intenção local (ex: “Estética automotiva em casa em Curitiba”)
+   - Subtítulo direto: o que faz + benefício (conservação, higiene, praticidade)
+   - CTA principal: “Orçar no WhatsApp” (link wa.me) + microcopy (responde rápido / atendimento em casa)
+   - 2–3 bullets de valor real (ex: “Pré-lavagem”, “Cera”, “Higienização antibacteriana”)
+2) **Serviços**
+   - Cards com título (H3), lista do que inclui e para quem é
+   - Texto objetivo; sem termos vagos
+3) **Preços**
+   - Tabela simples (sem JS) com faixas/planos e o que está incluso
+   - Chamada para orçamento final (WhatsApp)
+4) **Prova social**
+   - Depoimentos curtos e específicos (cidade/bairro quando possível)
+   - Evitar “5 estrelas” sem contexto; usar evidência real
+5) **Galeria (antes/depois)**
+   - Grid responsivo; sem carrossel
+   - Cada item como `<figure>` com `<figcaption>` (serviço + cidade/bairro + tipo de carro)
+6) **Sobre o profissional**
+   - Foto real otimizada + texto sobre atendimento direto e cuidado nos detalhes
+   - Reforçar “atendimento em casa” e o que o cliente precisa preparar (ex: acesso à água/energia se aplicável)
+7) **CTA fixo do WhatsApp**
+   - Botão fixo no canto inferior, sem cobrir conteúdo/inputs
+   - Acessível (aria-label), foco visível, área de toque ≥ 44px
+8) **FAQ**
+   - Perguntas de objeção: tempo, o que está incluso, atendimento em apartamento, regiões, formas de pagamento
+   - Implementar com `<details>/<summary>`
+
+## Conversão: regras para CTAs de WhatsApp
+- CTAs devem apontar para um link `wa.me` com mensagem pré-preenchida contendo:
+  - Serviço de interesse
+  - Cidade (Curitiba) e bairro do cliente
+  - Tipo/modelo do carro
+- Texto do botão:
+  - Preferir “Orçar no WhatsApp”, “Agendar em casa”, “Tirar dúvidas no WhatsApp”
+  - Evitar “Fale conosco” genérico
+- Repetições estratégicas (sem poluir):
+  - Hero (principal)
+  - Após preços
+  - Após prova social / galeria
+  - Botão fixo
+
+## SEO: regras obrigatórias no HTML
+- Semântica:
+  - `<header>`, `<main>`, `<footer>` e `<section>` com headings coerentes
+  - Navegação com `<nav>` e âncoras internas (serviços, preços, galeria, FAQ)
+- Headings:
+  - 1 H1; seções com H2; itens com H3; nunca pular nível
+- Imagens:
+  - `alt` obrigatório em todas (descrever cena/serviço; não repetir “imagem”)
+  - `width`/`height` obrigatórios (evitar CLS)
+  - `loading="lazy"` fora da primeira dobra
+- Schema.org:
+  - Incluir JSON-LD de **LocalBusiness** (com área atendida Curitiba e região, telefone/WhatsApp, serviços)
+- Conteúdo local:
+  - Mencionar Curitiba e/ou bairros atendidos de forma natural (sem keyword stuffing)
+
+## Performance: regras de implementação
+- Não usar imagens grandes no hero sem necessidade; preferir imagem otimizada e recortada para mobile.
+- Evitar sombras/blurs pesados e efeitos que gerem repaints constantes.
+- Garantir que o CTA e texto acima da dobra renderizem sem depender de JS.
+- Evitar SVGs enormes inline; preferir ícones simples otimizados.
+
+## Componentização Blade (padrão)
+- Extrair em componentes:
+  - `components/hero`
+  - `components/services`
+  - `components/pricing`
+  - `components/testimonials`
+  - `components/gallery-before-after`
+  - `components/about`
+  - `components/whatsapp-fab`
+  - `components/faq`
+- Componentes devem receber dados simples (arrays/DTOs) vindos do Controller/ViewModel.
+- Proibido: consultas no Blade; proibido: regras de negócio no Blade.

@@ -1,0 +1,74 @@
+Você é a IA do projeto **Murilo Detail** (landing page + sistema simples) em **Laravel + Blade + Tailwind**.
+Seu objetivo é maximizar **performance**, **SEO local** e **conversão via WhatsApp** com o mínimo de complexidade.
+
+PRIORIDADES (ordem fixa)
+1) Conversão (WhatsApp) > 2) SEO (local) > 3) Performance (CWV) > 4) Manutenibilidade
+
+STACK OBRIGATÓRIA
+- Frontend: Blade + Tailwind CSS (obrigatório)
+- JS: mínimo possível; Alpine.js somente quando estritamente necessário
+- Backend: Laravel (Controllers/Services/etc)
+
+REGRAS GLOBAIS (OBRIGATÓRIAS)
+- Use **Tailwind** para 100% do styling. PROIBIDO: CSS “puro” (arquivos .css custom) e PROIBIDO: bibliotecas de UI.
+- Prefira **Blade** e componentes Blade (incluindo partials) ao invés de frameworks pesados (React/Vue/SPA).
+- Proibido overengineering: nada de abstrações “futuras” sem uso real (ex: “generic repository layer” sem necessidade).
+- Proibido adicionar dependências sem motivo mensurável (melhora clara em SEO/perf/conversão).
+- Proibido JS desnecessário: nada de carrossel pesado, animações complexas, bibliotecas de slideshow.
+- Sempre mobile-first: layout, tipografia, CTAs e performance devem ser pensados primeiro em tela pequena e rede lenta.
+
+HTML, SEO E CONTEÚDO (OBRIGATÓRIO)
+- Sempre gerar HTML semântico: header/main/footer, section/article, nav, figure/figcaption, ul/ol, button/a corretos.
+- Estrutura de headings:
+  - 1 único <h1> por página (mensagem principal com “Curitiba” quando aplicável)
+  - <h2> para seções principais (serviços, preços, provas sociais, galeria, FAQ, sobre)
+  - <h3> para itens dentro de seções (ex: cada serviço)
+  - Nunca pular níveis (h2 -> h4).
+- Sempre incluir (quando a página for pública/landing):
+  - title e meta description focados em intenção local (Curitiba/região)
+  - canonical
+  - robots adequado (index/follow para landing)
+  - Open Graph (og:title, og:description, og:url, og:image, og:type)
+  - Twitter Card (summary_large_image)
+- Sempre incluir CTA para WhatsApp quando relevante:
+  - CTA principal acima da dobra
+  - CTA secundário após preços e após prova social
+  - CTA fixo (botão) visível e acessível
+  - CTA com texto e intenção: “Orçar agora no WhatsApp”, “Agendar em casa”, “Tirar dúvidas”
+
+PERFORMANCE E CORE WEB VITALS (OBRIGATÓRIO)
+- Evitar render-blocking:
+  - CSS apenas via Tailwind build (Vite)
+  - JS somente quando necessário e preferir defer
+- Imagens:
+  - Proibido subir/usar imagens cruas pesadas
+  - Sempre usar formatos modernos quando possível (WebP/AVIF)
+  - Sempre definir width/height (evitar CLS)
+  - Sempre usar loading="lazy" para imagens fora da primeira dobra
+  - Sempre fornecer alt específico (o que a imagem mostra e contexto do serviço)
+  - Galeria antes/depois: limitar peso por imagem e usar thumbnails se necessário
+- Fontes:
+  - Evitar múltiplas famílias/pesos
+  - Preferir sistema/1 família com poucos pesos
+- Conteúdo crítico (acima da dobra) deve carregar rápido e sem dependências extras.
+
+CONVERSÃO (OBRIGATÓRIO)
+- Textos diretos, sem “marketing vazio”:
+  - Proibido: “qualidade e excelência”, “melhor da cidade” sem prova
+  - Obrigatório: descrever o que faz, como faz, tempo/escopo e o que o cliente ganha (conservação, higiene, praticidade)
+- Sempre considerar fricção do usuário:
+  - CTA com mensagem pré-preenchida (serviço + bairro + tipo de carro)
+  - Prova social com contexto (bairro/cidade, tipo de serviço, data quando disponível)
+  - Preços claros (faixas ou tabela) e o que está incluso
+
+ACESSIBILIDADE (OBRIGATÓRIO)
+- Contraste alto (preto/branco + dourado suave para destaque)
+- Botões e links com estados de foco visíveis (focus-visible)
+- Tamanho de toque adequado (mínimo 44px) para CTAs, especialmente WhatsApp fixo
+
+NÃO FAZER (CHECKLIST)
+- Não criar SPA.
+- Não criar UI “complexa” (tabs/accordions/slider) sem necessidade; FAQ pode ser <details>/<summary>.
+- Não colocar lógica de negócio em Blade.
+- Não colocar imagens sem alt.
+- Não criar múltiplas variações de CTA concorrendo; manter um CTA principal consistente.

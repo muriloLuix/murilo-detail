@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    /* Base (texto): Montserrat */
+    --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Headings: Bricolage Grotesque (usar via font-[family-name:var(--font-display)]) */
+    --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Sobre: float + shape-outside — texto contorna a foto (≥ md); mobile sem float */
+@media (min-width: 768px) {
+    .sobre-editorial-float {
+        float: right;
+        width: min(300px, 42%);
+        margin-left: 1.5rem;
+        margin-bottom: 1rem;
+        shape-outside: inset(0 round 1rem);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Scroll: comportamento + barra (identidade preto / dourado)
+   Não depende de Tailwind (@layer); entra após @import 'tailwindcss' — ok.
+   -------------------------------------------------------------------------- */
+
+/* Scroll suave: âncoras (#inicio, #servicos, etc.) deslizam em vez de “pular”. */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Firefox: barra fina + cores (polegar | trilho). Escopo global conforme spec. */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #c7b08a #f6f2ed;
+}
+
+/* WebKit (Chrome, Edge, Safari): largura fixa discreta. */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f6f2ed;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c7b08a;
+    border-radius: 10px;
+    border: 2px solid #f6f2ed;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #bfa47a;
+}

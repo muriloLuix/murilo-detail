@@ -1,0 +1,75 @@
+# Regras de Backend (Laravel) — Murilo Detail
+
+## Objetivo do backend
+- Servir uma landing page e um “sistema simples” com **SEO consistente**, **baixa latência** e base organizada para evoluir (contato e painel futuro).
+- Evitar complexidade: o backend deve apoiar conversão (WhatsApp/contato) e SEO (metas, sitemap, URLs), não virar um monólito pesado.
+
+## Arquitetura e organização (obrigatório)
+- Controllers: finos, apenas orquestração de request/response.
+- Services: regras de negócio e integrações (ex: form de contato, logs, envio futuro).
+- Requests (FormRequest): validação e normalização de inputs.
+- DTOs / ViewModels (quando útil): preparar dados do frontend (ex: serviços/preços/testemunhos).
+- Models: apenas comportamento do domínio e relações; sem “lógica de apresentação”.
+- Proibido: lógica de negócio dentro de Blade.
+
+## Rotas e URLs (SEO + clareza)
+- Rotas limpas e explícitas:
+  - Landing: `/`
+  - Possíveis páginas: `/servicos`, `/precos`, `/galeria`, `/contato` (se existirem de fato)
+- URLs amigáveis, sem querystring para conteúdo principal.
+- Redirecionamentos e canonical coerentes (evitar duplicação de conteúdo).
+
+## SEO técnico (obrigatório)
+- Meta tags dinâmicas:
+  - title e description por página (e por seção se houver páginas dedicadas)
+  - Open Graph e Twitter Card com imagem representativa otimizada
+  - canonical, robots
+- Sitemap:
+  - Prever geração de `sitemap.xml` (rotas públicas)
+  - Evitar incluir rotas privadas/admin no sitemap
+- Robots:
+  - `robots.txt` adequado para produção
+- Dados estruturados:
+  - Fornecer JSON-LD de `LocalBusiness` com:
+    - nome (Murilo Detail)
+    - área atendida (Curitiba e região)
+    - telefone/WhatsApp (quando definido)
+    - serviços principais (lavagem detalhada, higienização, cera, etc)
+
+## Conversão: contato e WhatsApp
+- WhatsApp:
+  - Link wa.me sempre gerado com mensagem pré-preenchida (serviço + bairro + tipo de carro)
+  - Centralizar a construção do link/mensagem em um helper/service para consistência
+- Formulário de contato (preparado):
+  - Validar com FormRequest (nome, telefone, bairro, serviço, mensagem)
+  - Sanitizar/normalizar telefone
+  - Resposta rápida (sem blocos pesados); preparar para fila caso integre e-mail/CRM no futuro
+
+## Performance (obrigatório)
+- Evitar queries desnecessárias:
+  - Para landing, preferir dados estáticos/config (ex: `config/services.php`) ou cache (quando dinâmico).
+  - Se houver DB para depoimentos/galeria, sempre usar eager loading e selecionar apenas colunas necessárias.
+- Cache quando aplicável:
+  - Conteúdo raramente alterado (serviços/preços): cache em memória/arquivo conforme ambiente
+  - Invalidação clara (ex: via artisan command no deploy ou evento de update)
+- Respostas:
+  - Minimizar payload; não enviar dados não usados na view.
+
+## Padrões de implementação recomendados (sem overengineering)
+- Para conteúdo fixo (serviços, preços, FAQ):
+  - Preferir arrays/estruturas em `config/` ou `resources/data/` (se existir) e um ViewModel para expor ao Blade.
+- Para conteúdo editável (futuro painel):
+  - Planejar entidades simples (ServiceItem, Testimonial, GalleryItem) com migrations claras.
+  - Não implementar painel antes de existir necessidade real.
+
+## Qualidade e segurança
+- Validação sempre em FormRequest (nunca confiar em input no Controller).
+- Não logar dados sensíveis (telefone completo só se necessário e com cuidado).
+- Nunca commitar `.env` nem credenciais.
+
+## Testabilidade (mínimo útil)
+- Testes focados no que quebra conversão/SEO:
+  - Rotas públicas retornam 200
+  - Meta tags essenciais presentes
+  - Sitemap inclui rotas públicas esperadas
+  - FormRequest valida campos obrigatórios

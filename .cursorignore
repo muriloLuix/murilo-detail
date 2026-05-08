@@ -1,0 +1,45 @@
+# Cursor: reduz indexação desnecessária
+
+/node_modules/
+/vendor/
+/dist/
+/build/
+/public/build/
+/public/hot/
+/storage/logs/
+/storage/framework/
+/storage/framework/cache/
+/storage/framework/sessions/
+/storage/framework/views/
+*.cache
+*.log
+.phpunit.result.cache
+/.phpunit.cache/
+.env
+.env.*
+!.env.example
+
+# Imagens pesadas / brutas
+**/raw-images/
+**/uploads-original/
+**/*@original.*
+**/*.psd
+**/*.ai
+**/*.tif
+**/*.tiff
+
+# Binários grandes
+**/*.zip
+**/*.7z
+**/*.rar
+**/*.mp4
+**/*.mov
+**/*.avi
+
+# Variantes grandes comuns
+**/*-full.png
+**/*-full.jpg
+**/*-full.jpeg
+**/*-raw.png
+**/*-raw.jpg
+**/*-raw.jpeg
