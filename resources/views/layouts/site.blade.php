@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="bg-zinc-950">
 
 <head>
     <meta charset="utf-8" />
@@ -23,7 +23,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-[#F6F2ED] text-zinc-900 font-sans antialiased opacity-0 transition-opacity duration-500 ease-out motion-reduce:opacity-100 motion-reduce:transition-none selection:bg-[#C7B08A]/30 selection:text-zinc-900">
+<body
+    class="bg-zinc-950 font-sans text-zinc-300 antialiased opacity-0 transition-opacity duration-500 ease-out motion-reduce:opacity-100 motion-reduce:transition-none selection:bg-[#C7B08A]/25 selection:text-white">
     @include('partials.site-header')
     <main>
         @yield('content')

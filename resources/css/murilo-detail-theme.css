@@ -1,0 +1,90 @@
+/* Murilo Detail — tema escuro premium (preto + dourado) */
+
+@theme {
+    --color-md-gold: #c7b08a;
+    --color-md-gold-light: #e8dcc4;
+    --color-md-gold-muted: #8f7a55;
+}
+
+/* Scrollbar escuro */
+* {
+    scrollbar-color: #c7b08a #18181b;
+}
+
+::-webkit-scrollbar-track {
+    background: #18181b;
+}
+
+::-webkit-scrollbar-thumb {
+    border-color: #18181b;
+}
+
+@layer components {
+    .md-page-hero {
+        @apply relative scroll-mt-28 overflow-hidden border-b border-white/[0.06] bg-zinc-950;
+    }
+
+    .md-page-hero-glow {
+        @apply pointer-events-none absolute inset-0 bg-[radial-gradient(900px_600px_at_20%_20%,rgba(199,176,138,0.12),transparent_55%),radial-gradient(900px_700px_at_85%_15%,rgba(199,176,138,0.06),transparent_60%)];
+    }
+
+    .md-section {
+        @apply scroll-mt-28 border-t border-white/[0.06] bg-zinc-950 py-16 text-zinc-300 sm:py-20 lg:py-24;
+    }
+
+    .md-section-alt {
+        @apply scroll-mt-28 border-t border-white/[0.06] bg-zinc-900/35 py-16 text-zinc-300 sm:py-20 lg:py-24;
+    }
+
+    .md-heading {
+        @apply font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl;
+    }
+
+    .md-heading-sm {
+        @apply font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-white sm:text-3xl;
+    }
+
+    .md-lead {
+        @apply text-base leading-relaxed text-zinc-400 sm:text-lg;
+    }
+
+    .md-label {
+        @apply text-xs font-semibold uppercase tracking-[0.18em] text-[#C7B08A]/90;
+    }
+
+    .md-badge {
+        @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/60 px-3.5 py-1.5 text-xs font-medium text-zinc-300;
+    }
+
+    .md-card {
+        @apply rounded-2xl border border-white/[0.08] bg-zinc-900/50 shadow-[0_24px_60px_-40px_rgba(0,0,0,0.5)];
+    }
+
+    .md-card-lg {
+        @apply rounded-3xl border border-white/[0.08] bg-zinc-900/50 shadow-[0_24px_60px_-40px_rgba(0,0,0,0.5)];
+    }
+
+    .md-divider {
+        @apply border-t border-white/[0.06];
+    }
+
+    .md-text {
+        @apply text-base leading-relaxed text-zinc-400;
+    }
+
+    .md-text-strong {
+        @apply font-medium text-zinc-100;
+    }
+
+    .md-input {
+        @apply mt-2 w-full rounded-2xl border border-white/10 bg-zinc-950/80 px-4 py-3 text-sm text-zinc-100 shadow-sm outline-none transition placeholder:text-zinc-600 focus:border-[#C7B08A]/50 focus:ring-4 focus:ring-[#C7B08A]/15;
+    }
+
+    .md-nav-link {
+        @apply relative rounded-full px-2.5 py-1.5 text-sm text-zinc-400 transition duration-300 ease-out hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7B08A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950;
+    }
+
+    .md-btn-primary {
+        @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-full bg-zinc-100 px-7 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7B08A]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950;
+    }
+}

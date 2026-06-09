@@ -2,6 +2,8 @@ import './bootstrap';
 import './counter';
 import './carousel';
 import './faq';
+import './gallery-lightbox';
+import './gallery-projects';
 import { initPhoneMask } from './phone-mask';
 
 import AOS from 'aos';

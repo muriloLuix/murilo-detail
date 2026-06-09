@@ -1,4 +1,4 @@
-@extends('layouts.site')
+﻿@extends('layouts.site')
 
 @section('title', 'Contato | Estética automotiva em Curitiba — Murilo Detail')
 @section('meta_description',
@@ -21,43 +21,42 @@
     @endphp
 
     {{-- HERO --}}
-    <section class="relative overflow-hidden border-b border-zinc-900/10 bg-gradient-to-b from-[#F6F2ED] via-[#FDFBF7] to-[#F6F2ED] py-14 sm:py-20"
+    <section class="md-page-hero py-14 sm:py-20"
         aria-labelledby="contato-titulo">
-        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_600px_at_20%_20%,rgba(199,176,138,0.18),transparent_55%),radial-gradient(900px_700px_at_85%_15%,rgba(24,24,27,0.06),transparent_60%)]"
-            aria-hidden="true"></div>
+        <div class="md-page-hero-glow" aria-hidden="true"></div>
 
         <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8" data-aos="fade-up">
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-600">Contato</p>
+            <p class="md-label">Contato</p>
             <h1 id="contato-titulo"
-                class="mt-4 font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl">
+                class="mt-4 font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-white sm:text-5xl">
                 Fale direto comigo
             </h1>
-            <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-700 sm:text-lg">
+            <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
                 Orçamento, dúvidas e agendamento. Se preferir, me chama no WhatsApp — resposta rápida.
             </p>
 
             <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <a href="{{ $waBase }}{{ rawurlencode($waMsg) }}" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-8 py-4 text-base font-semibold text-white shadow-[0_18px_45px_-28px_rgba(0,0,0,0.35)] transition hover:-translate-y-0.5 hover:bg-[#1ebe5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/45 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDFBF7] sm:w-auto sm:min-w-[18rem]">
+                    class="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-8 py-4 text-base font-semibold text-white shadow-[0_18px_45px_-28px_rgba(0,0,0,0.35)] transition hover:-translate-y-0.5 hover:bg-[#1ebe5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/45 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 sm:w-auto sm:min-w-[18rem]">
                     <i class="fa-brands fa-whatsapp text-xl text-white" aria-hidden="true"></i>
                     Chamar no WhatsApp
                     <span aria-hidden="true">→</span>
                 </a>
-                <p class="text-sm text-zinc-600">Sem compromisso • Atendimento direto</p>
+                <p class="text-sm text-zinc-500">Sem compromisso • Atendimento direto</p>
             </div>
         </div>
     </section>
 
     {{-- CONTEÚDO --}}
-    <section class="border-b border-zinc-900/10 bg-[#FBF8F3] py-14 sm:py-20" aria-labelledby="contato-info-titulo">
+    <section class="md-section-alt border-b-0" aria-labelledby="contato-info-titulo">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
                 {{-- Coluna: informações --}}
                 <div class="lg:col-span-5" data-aos="fade-up">
                     <h2 id="contato-info-titulo" class="sr-only">Informações de contato</h2>
 
-                    <div class="rounded-3xl border border-zinc-900/10 bg-white/70 p-7 shadow-[0_24px_55px_-45px_rgba(0,0,0,0.35)]">
-                        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-600">Canais</p>
+                    <div class="md-card-lg p-7">
+                        <p class="md-label">Canais</p>
 
                         <ul class="mt-6 grid gap-5" role="list">
                             <li class="flex gap-4">
@@ -66,11 +65,11 @@
                                     <i class="fa-brands fa-whatsapp"></i>
                                 </span>
                                 <div class="min-w-0">
-                                    <p class="font-medium text-zinc-950">WhatsApp</p>
-                                    <p class="mt-1 text-sm text-zinc-600">{{ $telefoneTexto }}</p>
+                                    <p class="font-medium text-white">WhatsApp</p>
+                                    <p class="mt-1 text-sm text-zinc-500">{{ $telefoneTexto }}</p>
                                     <a href="{{ $waBase }}{{ rawurlencode($waMsg) }}" target="_blank"
                                         rel="noopener noreferrer"
-                                        class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-zinc-950 transition hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7B08A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
+                                        class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-zinc-200 transition hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7B08A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950">
                                         Abrir conversa
                                         <span aria-hidden="true">→</span>
                                     </a>
@@ -83,10 +82,10 @@
                                     <i class="fa-solid fa-envelope"></i>
                                 </span>
                                 <div class="min-w-0">
-                                    <p class="font-medium text-zinc-950">E-mail</p>
-                                    <p class="mt-1 text-sm text-zinc-600">{{ $emailTexto }}</p>
+                                    <p class="font-medium text-white">E-mail</p>
+                                    <p class="mt-1 text-sm text-zinc-500">{{ $emailTexto }}</p>
                                     <a href="mailto:{{ $emailTexto }}"
-                                        class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-zinc-950 transition hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7B08A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
+                                        class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-zinc-200 transition hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7B08A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950">
                                         Enviar e-mail
                                         <span aria-hidden="true">→</span>
                                     </a>
@@ -99,8 +98,8 @@
                                     <i class="fa-solid fa-location-dot"></i>
                                 </span>
                                 <div class="min-w-0">
-                                    <p class="font-medium text-zinc-950">Localização</p>
-                                    <p class="mt-1 text-sm leading-relaxed text-zinc-600">
+                                    <p class="font-medium text-white">Localização</p>
+                                    <p class="mt-1 text-sm leading-relaxed text-zinc-500">
                                         {{ $enderecoLinha1 }}<br />
                                         {{ $enderecoLinha2 }}
                                     </p>
@@ -108,11 +107,11 @@
                             </li>
                         </ul>
 
-                        <div class="mt-8 border-t border-zinc-900/10 pt-6">
-                            <p class="text-sm leading-relaxed text-zinc-700">
-                                <span class="font-medium text-zinc-950">Atendimento em casa:</span> sim, desde que tenha
-                                <span class="font-medium text-zinc-950">tomada</span> e <span
-                                    class="font-medium text-zinc-950">torneira</span> próximas do local da lavagem.
+                        <div class="mt-8 border-t border-white/[0.08] pt-6">
+                            <p class="text-sm leading-relaxed text-zinc-400">
+                                <span class="font-medium text-white">Atendimento em casa:</span> sim, desde que tenha
+                                <span class="font-medium text-white">tomada</span> e <span
+                                    class="font-medium text-white">torneira</span> próximas do local da lavagem.
                             </p>
                         </div>
                     </div>
@@ -122,26 +121,25 @@
                 <div class="lg:col-span-7">
                     <div class="grid gap-8">
                         {{-- Mapa --}}
-                        <div class="overflow-hidden rounded-3xl border border-zinc-900/10 bg-white/60 shadow-[0_30px_75px_-60px_rgba(0,0,0,0.55)]"
+                        <div class="md-card-lg overflow-hidden"
                             data-aos="zoom-in" data-aos-duration="750">
                             <div class="aspect-[16/10] w-full">
                                 <iframe title="Mapa - Novo Mundo, Curitiba" class="h-full w-full"
                                     src="{{ $mapEmbedUrl }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                             </div>
-                            <div class="border-t border-zinc-900/10 bg-white/70 px-6 py-4">
-                                <p class="text-sm text-zinc-700">
-                                    Região: <span class="font-medium text-zinc-950">Novo Mundo</span> (Curitiba – PR)
+                            <div class="border-t border-white/[0.08] bg-zinc-900/50 px-6 py-4">
+                                <p class="text-sm text-zinc-400">
+                                    Região: <span class="font-medium text-white">Novo Mundo</span> (Curitiba – PR)
                                 </p>
                             </div>
                         </div>
 
                         {{-- Form --}}
-                        <div class="rounded-3xl border border-zinc-900/10 bg-white/70 p-7 shadow-[0_24px_55px_-45px_rgba(0,0,0,0.35)]"
-                            data-aos="fade-up">
-                            <h2 class="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-zinc-950">
+                        <div class="md-card-lg p-7" data-aos="fade-up">
+                            <h2 class="md-heading-sm">
                                 Formulário de contato
                             </h2>
-                            <p class="mt-2 text-sm text-zinc-600">
+                            <p class="mt-2 text-sm text-zinc-500">
                                 Deixe seus dados e uma mensagem. Se preferir, o WhatsApp é mais rápido.
                             </p>
 
@@ -157,9 +155,9 @@
 
                                 <div class="grid gap-5 sm:grid-cols-2">
                                     <div>
-                                        <label for="nome" class="text-sm font-semibold text-zinc-950">Nome</label>
+                                        <label for="nome" class="text-sm font-semibold text-zinc-200">Nome</label>
                                         <input id="nome" name="nome" value="{{ old('nome') }}" required
-                                            class="mt-2 w-full rounded-2xl border border-zinc-900/10 bg-white px-4 py-3 text-sm text-zinc-950 shadow-sm outline-none transition focus:border-[#C7B08A]/70 focus:ring-4 focus:ring-[#C7B08A]/20"
+                                            class="md-input"
                                             placeholder="Seu nome" />
                                         @error('nome')
                                             <p class="mt-2 text-xs font-medium text-red-700">{{ $message }}</p>
@@ -167,10 +165,10 @@
                                     </div>
 
                                     <div>
-                                        <label for="telefone" class="text-sm font-semibold text-zinc-950">Telefone</label>
+                                        <label for="telefone" class="text-sm font-semibold text-zinc-200">Telefone</label>
                                         <input id="telefone" name="telefone" value="{{ old('telefone') }}" inputmode="tel"
                                             autocomplete="tel" data-phone-mask
-                                            class="mt-2 w-full rounded-2xl border border-zinc-900/10 bg-white px-4 py-3 text-sm text-zinc-950 shadow-sm outline-none transition focus:border-[#C7B08A]/70 focus:ring-4 focus:ring-[#C7B08A]/20"
+                                            class="md-input"
                                             placeholder="(41) 9xxxx-xxxx" />
                                         @error('telefone')
                                             <p class="mt-2 text-xs font-medium text-red-700">{{ $message }}</p>
@@ -180,9 +178,9 @@
 
                                 <div class="grid gap-5 sm:grid-cols-2">
                                     <div>
-                                        <label for="email" class="text-sm font-semibold text-zinc-950">E-mail (opcional)</label>
+                                        <label for="email" class="text-sm font-semibold text-zinc-200">E-mail (opcional)</label>
                                         <input id="email" name="email" value="{{ old('email') }}" type="email"
-                                            class="mt-2 w-full rounded-2xl border border-zinc-900/10 bg-white px-4 py-3 text-sm text-zinc-950 shadow-sm outline-none transition focus:border-[#C7B08A]/70 focus:ring-4 focus:ring-[#C7B08A]/20"
+                                            class="md-input"
                                             placeholder="voce@exemplo.com" />
                                         @error('email')
                                             <p class="mt-2 text-xs font-medium text-red-700">{{ $message }}</p>
@@ -190,9 +188,9 @@
                                     </div>
 
                                     <div>
-                                        <label for="assunto" class="text-sm font-semibold text-zinc-950">Assunto (opcional)</label>
+                                        <label for="assunto" class="text-sm font-semibold text-zinc-200">Assunto (opcional)</label>
                                         <input id="assunto" name="assunto" value="{{ old('assunto') }}"
-                                            class="mt-2 w-full rounded-2xl border border-zinc-900/10 bg-white px-4 py-3 text-sm text-zinc-950 shadow-sm outline-none transition focus:border-[#C7B08A]/70 focus:ring-4 focus:ring-[#C7B08A]/20"
+                                            class="md-input"
                                             placeholder="Orçamento, dúvida, agendamento..." />
                                         @error('assunto')
                                             <p class="mt-2 text-xs font-medium text-red-700">{{ $message }}</p>
@@ -201,9 +199,9 @@
                                 </div>
 
                                 <div>
-                                    <label for="mensagem" class="text-sm font-semibold text-zinc-950">Mensagem</label>
+                                    <label for="mensagem" class="text-sm font-semibold text-zinc-200">Mensagem</label>
                                     <textarea id="mensagem" name="mensagem" required rows="6"
-                                        class="mt-2 w-full resize-y rounded-2xl border border-zinc-900/10 bg-white px-4 py-3 text-sm text-zinc-950 shadow-sm outline-none transition focus:border-[#C7B08A]/70 focus:ring-4 focus:ring-[#C7B08A]/20"
+                                        class="md-input resize-y"
                                         placeholder="Me diga qual pacote você quer, o tipo do carro e seu bairro.">{{ old('mensagem') }}</textarea>
                                     @error('mensagem')
                                         <p class="mt-2 text-xs font-medium text-red-700">{{ $message }}</p>
@@ -211,15 +209,14 @@
                                 </div>
 
                                 <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                                    <button type="submit"
-                                        class="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-full bg-zinc-950 px-8 py-4 text-base font-semibold text-white shadow-[0_18px_45px_-28px_rgba(0,0,0,0.45)] transition hover:-translate-y-0.5 hover:bg-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7B08A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
+                                    <button type="submit" class="md-btn-primary min-h-[3.25rem] px-8 py-4 text-base">
                                         Enviar mensagem
                                         <span aria-hidden="true">→</span>
                                     </button>
 
                                     <a href="{{ $waBase }}{{ rawurlencode($waMsg) }}" target="_blank"
                                         rel="noopener noreferrer"
-                                        class="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-8 py-4 text-base font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#1ebe5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/45 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
+                                        class="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-8 py-4 text-base font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#1ebe5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/45 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950">
                                         <i class="fa-brands fa-whatsapp text-xl text-white" aria-hidden="true"></i>
                                         Preferir WhatsApp
                                     </a>

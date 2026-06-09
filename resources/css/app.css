@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './murilo-detail-theme.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -35,27 +36,188 @@ html {
     scroll-behavior: smooth;
 }
 
-/* Firefox: barra fina + cores (polegar | trilho). Escopo global conforme spec. */
-* {
-    scrollbar-width: thin;
-    scrollbar-color: #c7b08a #f6f2ed;
+/* --------------------------------------------------------------------------
+   Motion — modais e painéis (suave, simétrico abrir/fechar)
+   -------------------------------------------------------------------------- */
+
+:root {
+    --motion-surface-duration: 480ms;
+    --motion-surface-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-/* WebKit (Chrome, Edge, Safari): largura fixa discreta. */
-::-webkit-scrollbar {
-    width: 10px;
+/* Lightbox — galeria “Resultados reais” */
+
+[data-gallery-lightbox-backdrop] {
+    opacity: 0;
+    transition: opacity var(--motion-surface-duration) var(--motion-surface-ease);
 }
 
-::-webkit-scrollbar-track {
-    background: #f6f2ed;
+[data-gallery-lightbox-close] {
+    opacity: 0;
+    transform: scale(0.97);
+    transition:
+        opacity var(--motion-surface-duration) var(--motion-surface-ease),
+        transform var(--motion-surface-duration) var(--motion-surface-ease);
 }
 
-::-webkit-scrollbar-thumb {
-    background: #c7b08a;
-    border-radius: 10px;
-    border: 2px solid #f6f2ed;
+[data-gallery-lightbox-panel] {
+    opacity: 0;
+    transform: scale(0.985) translateY(6px);
+    transition:
+        opacity var(--motion-surface-duration) var(--motion-surface-ease),
+        transform var(--motion-surface-duration) var(--motion-surface-ease);
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background: #bfa47a;
+[data-gallery-lightbox-modal].is-open [data-gallery-lightbox-backdrop] {
+    opacity: 1;
+}
+
+[data-gallery-lightbox-modal].is-open [data-gallery-lightbox-close] {
+    opacity: 1;
+    transform: scale(1);
+    transition-delay: 80ms;
+}
+
+[data-gallery-lightbox-modal].is-open [data-gallery-lightbox-panel] {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-gallery-lightbox-backdrop],
+    [data-gallery-lightbox-close],
+    [data-gallery-lightbox-panel],
+    [data-servico-inclui-body],
+    [data-servico-inclui] [data-servico-inclui-icon],
+    [data-faq-panel],
+    [data-faq-icon] {
+        transition: none !important;
+    }
+
+    [data-gallery-lightbox-modal].is-open [data-gallery-lightbox-backdrop],
+    [data-gallery-lightbox-modal].is-open [data-gallery-lightbox-close],
+    [data-gallery-lightbox-modal].is-open [data-gallery-lightbox-panel] {
+        opacity: 1;
+        transform: none;
+    }
+
+    [data-servico-inclui][open] [data-servico-inclui-body] {
+        grid-template-rows: 1fr;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Galeria por pasta de projeto (veículo)
+   -------------------------------------------------------------------------- */
+
+[data-gallery-project-backdrop] {
+    opacity: 0;
+    transition: opacity var(--motion-surface-duration) var(--motion-surface-ease);
+}
+
+[data-gallery-project-panel] {
+    opacity: 0;
+    transform: scale(0.985) translateY(8px);
+    transition:
+        opacity var(--motion-surface-duration) var(--motion-surface-ease),
+        transform var(--motion-surface-duration) var(--motion-surface-ease);
+}
+
+[data-gallery-project-modal].is-open [data-gallery-project-backdrop] {
+    opacity: 1;
+}
+
+[data-gallery-project-modal].is-open [data-gallery-project-panel] {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-gallery-project-backdrop],
+    [data-gallery-project-panel] {
+        transition: none !important;
+    }
+
+    [data-gallery-project-modal].is-open [data-gallery-project-backdrop],
+    [data-gallery-project-modal].is-open [data-gallery-project-panel] {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Página Serviços — <details> “O que inclui”
+   -------------------------------------------------------------------------- */
+
+[data-servico-inclui] > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+[data-servico-inclui] > summary::-webkit-details-marker {
+    display: none;
+}
+
+[data-servico-inclui] [data-servico-inclui-icon] {
+    transition: transform 480ms var(--motion-surface-ease);
+}
+
+[data-servico-inclui][open] > summary [data-servico-inclui-icon] {
+    transform: rotate(180deg);
+}
+
+[data-servico-inclui-body] {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 480ms var(--motion-surface-ease);
+}
+
+[data-servico-inclui][open] [data-servico-inclui-body] {
+    grid-template-rows: 1fr;
+}
+
+[data-servico-inclui-inner] {
+    min-height: 0;
+    overflow: hidden;
+}
+
+[data-faq-panel] {
+    transition: max-height 480ms var(--motion-surface-ease);
+}
+
+[data-faq-icon] {
+    transition: transform 480ms var(--motion-surface-ease);
+}
+
+/* --------------------------------------------------------------------------
+   Pricing — pacotes premium (dark)
+   -------------------------------------------------------------------------- */
+
+.pricing-plan {
+    box-shadow: 0 20px 50px -40px rgba(0, 0, 0, 0.5);
+}
+
+.pricing-plan--featured {
+    box-shadow: 0 28px 70px -36px rgba(0, 0, 0, 0.55);
+}
+
+@media (min-width: 1024px) {
+    .pricing-plan--featured {
+        transform: translateY(-4px);
+    }
+
+    .pricing-plan--featured:hover {
+        transform: translateY(-6px);
+    }
+}
+
+.pricing-plan:not(.pricing-plan--featured):hover {
+    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pricing-plan,
+    .pricing-plan--featured {
+        transform: none !important;
+    }
 }
