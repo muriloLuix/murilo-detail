@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="bg-zinc-950">
+<html lang="pt-BR" class="bg-md-bg">
 
 <head>
     <meta charset="utf-8" />
@@ -24,7 +24,7 @@
 </head>
 
 <body
-    class="bg-zinc-950 font-sans text-zinc-300 antialiased opacity-0 transition-opacity duration-500 ease-out motion-reduce:opacity-100 motion-reduce:transition-none selection:bg-[#C7B08A]/25 selection:text-white">
+    class="bg-md-bg font-sans text-md-text antialiased opacity-0 transition-opacity duration-500 ease-out motion-reduce:opacity-100 motion-reduce:transition-none selection:bg-md-gold-soft selection:text-md-gold-ink">
     @include('partials.site-header')
     <main>
         @yield('content')

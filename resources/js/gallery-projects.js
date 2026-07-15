@@ -58,6 +58,10 @@ function initGalleryProjects() {
         modal.classList.remove('flex', 'is-open', 'is-closing');
         unlockBodyScroll();
         contents.forEach((block) => block.setAttribute('hidden', ''));
+        modal.querySelectorAll('video').forEach((video) => {
+            video.pause();
+            video.currentTime = 0;
+        });
     };
 
     const restoreFocus = () => {
