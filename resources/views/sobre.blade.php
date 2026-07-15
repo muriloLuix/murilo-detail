@@ -3,11 +3,13 @@
 @section('title', 'Sobre Murilo Detail | Estética automotiva e lavagem detalhada em Curitiba')
 @section('meta_description',
     'Conheça o Murilo Detail: mais de 5 anos com carros, estética automotiva em Curitiba, lavagem detalhada no Novo Mundo com Vonixx, atendimento direto e estrutura coberta. Chame no WhatsApp.')
+@section('canonical', route('sobre'))
 
 @section('content')
     @php
-        $waUrl =
-            'https://wa.me/5541999999999?text=Oi%21%20Conheci%20a%20p%C3%A1gina%20%E2%80%9CSobre%E2%80%9D%20e%20quero%20um%20or%C3%A7amento%20de%20lavagem%20detalhada%20%2F%20est%C3%A9tica%20automotiva%20em%20Curitiba.%20';
+        $waUrl = wa_url(
+            'Oi! Conheci a página “Sobre” e quero um orçamento de lavagem detalhada / estética automotiva em Curitiba. ',
+        );
         $imgMuriloTrabalhando = asset('images/sobre/muriloLavandoCarro.png');
     @endphp
 

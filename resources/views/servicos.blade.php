@@ -3,10 +3,11 @@
 @section('title', 'Serviços de estética automotiva e lavagem detalhada em Curitiba | Murilo Detail')
 @section('meta_description',
     'Pacotes de estética automotiva em Curitiba: Pacote Essencial, Pacote Completo e Pacote Premium. Valores para sedã e SUV. Agende pelo WhatsApp.')
+@section('canonical', route('servicos'))
 
 @section('content')
     @php
-        $waBase = 'https://wa.me/5541999999999?text=';
+        $waBase = wa_base();
     @endphp
 
     <section class="md-page-hero py-14 sm:py-16" aria-labelledby="servicos-pagina-titulo">

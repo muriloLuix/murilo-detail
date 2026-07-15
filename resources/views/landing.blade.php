@@ -1,12 +1,13 @@
 ﻿@extends('layouts.site')
 
-@section('title', 'Estética automotiva em Curitiba | Lavagem detalhada em local próprio — Murilo Detail')
+@section('title', 'Murilo Detail | Estética Automotiva e Lavagem Detalhada em Curitiba')
 @section('meta_description',
-    'Estética automotiva em Curitiba: lavagem detalhada, cera e higienização no meu espaço, com estrutura adequada. Atendimento direto. Chame no WhatsApp e peça um orçamento rápido.')
+    'Estética automotiva e lavagem detalhada em Curitiba. Limpeza interna e externa, cuidados com pintura, vidros, couro, rodas e acabamentos, com atendimento agendado.')
+@section('canonical', route('home'))
 
 @section('content')
         @php
-            $waBase = 'https://wa.me/5541999999999?text=';
+            $waBase = wa_base();
             $waHero = 'Oi! Quero orçar uma lavagem detalhada em Curitiba. Meu bairro: ____. Carro: ____.';
 
             $heroImg = asset('images/hero/heroSection.png');
@@ -119,6 +120,10 @@
             'sectionId' => 'servicos',
             'linkVerTodos' => true,
         ])
+
+        @include('partials.quote-simulator')
+
+        @include('partials.maintenance-plans')
 
         {{-- RESULTADOS / GALERIA --}}
         <section id="resultados" class="md-section-alt"
@@ -292,88 +297,7 @@
             </div>
         </section>
 
-        {{-- Depoimentos --}}
-        <section id="depoimentos" class="md-section-alt"
-            aria-labelledby="depoimentos-titulo">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <header class="mx-auto max-w-2xl text-center" data-aos="fade-up">
-                    <h2 id="depoimentos-titulo" class="md-heading">O que estão falando</h2>
-                    <p class="md-lead mt-4">
-                        Alguns feedbacks de clientes sobre estética automotiva e lavagem detalhada em Curitiba
-                    </p>
-                </header>
-
-                <div class="relative -mx-4 mt-12 overflow-x-hidden py-4 sm:-mx-6 sm:px-0 sm:py-5">
-                    <div data-depoimentos-carousel
-                        class="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-4 pt-8 pb-10 [-ms-overflow-style:none] [scrollbar-width:none] overscroll-x-contain sm:gap-5 sm:px-6 sm:pt-10 sm:pb-12 lg:gap-6 lg:px-8 lg:pt-11 lg:pb-12 [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar-thumb]:bg-transparent [&::-webkit-scrollbar-track]:bg-transparent">
-                        @php
-                            $depoimentos = [
-                                [
-                                    'inicial' => 'J',
-                                    'nome' => 'João',
-                                    'tempo' => 'há 2 dias',
-                                    'texto' =>
-                                        'Ficou muito melhor do que eu esperava, carro saiu brilhando. Valeu demais o capricho.',
-                                ],
-                                [
-                                    'inicial' => 'L',
-                                    'nome' => 'Lucas',
-                                    'tempo' => 'há 4 dias',
-                                    'texto' => 'Atendimento top, dá pra ver o cuidado nos detalhes. Recomendo de olhos fechados.',
-                                ],
-                                [
-                                    'inicial' => 'M',
-                                    'nome' => 'Mariana',
-                                    'tempo' => 'há 1 semana',
-                                    'texto' =>
-                                        'Vale muito a pena, preço justo e serviço caprichado. Voltarei quando precisar de novo.',
-                                ],
-                                [
-                                    'inicial' => 'R',
-                                    'nome' => 'Rafael',
-                                    'tempo' => 'há 1 semana',
-                                    'texto' =>
-                                        'Deixei o carro e peguei outro praticamente novo. O brilho da pintura impressionou.',
-                                ],
-                                [
-                                    'inicial' => 'C',
-                                    'nome' => 'Camila',
-                                    'tempo' => 'há 2 semanas',
-                                    'texto' =>
-                                        'Murilo explica direitinho o que vai fazer. Transparência e resultado na hora de buscar.',
-                                ],
-                                [
-                                    'inicial' => 'P',
-                                    'nome' => 'Pedro',
-                                    'tempo' => 'há 3 semanas',
-                                    'texto' =>
-                                        'Serviço rápido quando combinei, mas sem parecer corrido. Interior e externa impecáveis.',
-                                ],
-                            ];
-                        @endphp
-                        @foreach ($depoimentos as $d)
-                            <article data-depoimento-card
-                                class="group relative flex w-[min(88vw,20rem)] shrink-0 snap-center gap-3 rounded-2xl border border-transparent p-1 transition-all duration-300 ease-out will-change-transform hover:border-md-border sm:w-[min(46vw,22rem)] lg:w-[min(32%,24rem)]">
-                                <div class="flex w-14 shrink-0 flex-col items-center gap-1 pt-1">
-                                    <div
-                                        class="flex h-12 w-12 items-center justify-center rounded-full bg-md-gold-soft text-sm font-semibold text-md-gold-dark ring-1 ring-md-gold-border">
-                                        {{ $d['inicial'] }}
-                                    </div>
-                                    <span
-                                        class="max-w-[3.5rem] text-center text-xs font-medium text-md-text">{{ $d['nome'] }}</span>
-                                    <span
-                                        class="text-center text-[0.65rem] leading-tight text-md-text-muted">{{ $d['tempo'] }}</span>
-                                </div>
-                                <div
-                                    class="min-w-0 flex-1 rounded-xl border border-md-border bg-md-surface p-4 shadow-[var(--shadow-soft)] transition duration-300 group-hover:border-md-gold/35 group-hover:shadow-[var(--shadow-card)]">
-                                    <p class="text-sm leading-relaxed text-md-text-secondary">“{{ $d['texto'] }}”</p>
-                                </div>
-                            </article>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
-        </section>
+        @include('partials.google-reviews')
 
         {{-- Como funciona --}}
         <section id="como-funciona" class="md-section"

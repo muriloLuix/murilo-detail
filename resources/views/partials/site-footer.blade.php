@@ -4,7 +4,7 @@
             <div class="md:max-w-sm">
                 <a href="{{ route('home') }}#inicio"
                     class="inline-block transition-opacity duration-200 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-md-gold">
-                    <img src="{{ asset('murilo-detail-logo-header.png') }}" alt="Murilo Detail"
+                    <img src="{{ asset('murilo-detail-logo-header.png') }}" alt="Murilo Detail — estética automotiva em Curitiba"
                         class="h-20 w-auto max-w-[360px] object-contain object-left brightness-110 sm:h-24 sm:max-w-[420px] md:h-[5.5rem] md:max-w-[500px]"
                         width="500" height="96" decoding="async" />
                 </a>
@@ -28,6 +28,9 @@
                     <li><a href="{{ route('contato') }}"
                             class="transition-colors duration-200 hover:text-[#d0ac63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-md-gold">Contato</a>
                     </li>
+                    <li><a href="{{ route('politicas') }}"
+                            class="transition-colors duration-200 hover:text-[#d0ac63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-md-gold">Políticas de atendimento</a>
+                    </li>
                 </ul>
             </nav>
 
@@ -35,7 +38,7 @@
                 <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#d0ac63]">Contato</p>
                 <ul class="mt-4 flex flex-col gap-3 text-sm text-md-text-on-dark-muted" role="list">
                     <li>
-                        <a href="https://wa.me/5541999999999?text=Oi%21%20Quero%20or%C3%A7ar%20uma%20lavagem%20detalhada%20em%20Curitiba.%20Meu%20bairro%3A%20____.%20Carro%3A%20____."
+                        <a href="{{ wa_url('Oi! Quero orçar uma lavagem detalhada em Curitiba. Meu bairro: ____. Carro: ____.') }}"
                             target="_blank" rel="noopener noreferrer"
                             class="inline-flex items-center gap-2 text-white transition-colors duration-200 hover:text-[#d0ac63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-md-gold">
                             <i class="fa-brands fa-whatsapp text-md-whatsapp" aria-hidden="true"></i>
@@ -43,8 +46,14 @@
                         </a>
                     </li>
                     <li class="leading-relaxed">
-                        <span class="text-white/80">Curitiba – PR</span>
-                        <span class="text-white/45"> (Novo Mundo)</span>
+                        <span class="text-white/80">{{ business('city') }} – {{ business('state') }}</span>
+                        <span class="text-white/45"> ({{ business('neighborhood') }})</span>
+                    </li>
+                    <li>
+                        <a href="tel:{{ business('phone_international') }}"
+                            class="transition-colors duration-200 hover:text-[#d0ac63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-md-gold">
+                            {{ business('phone_display') }}
+                        </a>
                     </li>
                 </ul>
             </div>
@@ -60,7 +69,7 @@
 
         <div class="mt-10 border-t border-white/10 pt-8 sm:mt-12 sm:pt-10">
             <p class="text-center text-xs text-white/45 sm:text-sm">
-                © 2026 Murilo Detail. Todos os direitos reservados.
+                © {{ date('Y') }} {{ business('name') }}. Todos os direitos reservados.
             </p>
         </div>
     </div>

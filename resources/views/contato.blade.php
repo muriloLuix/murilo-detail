@@ -3,19 +3,18 @@
 @section('title', 'Contato | Estética automotiva em Curitiba — Murilo Detail')
 @section('meta_description',
     'Entre em contato com a Murilo Detail em Curitiba: WhatsApp, localização, e formulário para orçamento e dúvidas. Atendimento direto.')
+@section('canonical', route('contato'))
 
 @section('content')
     @php
-        $waBase = 'https://wa.me/5541999999999?text=';
+        $waBase = wa_base();
         $waMsg = 'Oi! Quero um orçamento. Meu bairro: ____. Carro: ____. Pacote: (Essencial/Completo/Premium).';
 
-        // Ajuste aqui seus dados reais.
-        $telefoneTexto = '(41) 99999-9999';
-        $emailTexto = 'contato@murilodetail.com.br';
-        $enderecoLinha1 = 'Curitiba – PR';
-        $enderecoLinha2 = 'Bairro Novo Mundo (endereço combinado no WhatsApp)';
+        $telefoneTexto = business('phone_display');
+        $emailTexto = business('email'); // TODO: preencher e-mail público em config/business.php
+        $enderecoLinha1 = business('city').' – '.business('state');
+        $enderecoLinha2 = 'Bairro '.business('neighborhood').' (endereço combinado no WhatsApp)';
 
-        // Troque por embed real do Google Maps quando quiser.
         $mapEmbedUrl =
             'https://www.google.com/maps?q=Novo%20Mundo%20Curitiba%20PR&output=embed';
     @endphp
@@ -73,21 +72,23 @@
                                 </div>
                             </li>
 
-                            <li class="flex gap-4">
-                                <span class="md-icon-tile mt-0.5 h-10 w-10 shrink-0"
-                                    aria-hidden="true">
-                                    <i class="fa-solid fa-envelope"></i>
-                                </span>
-                                <div class="min-w-0">
-                                    <p class="font-medium text-md-text">E-mail</p>
-                                    <p class="mt-1 text-sm text-md-text-muted">{{ $emailTexto }}</p>
-                                    <a href="mailto:{{ $emailTexto }}"
-                                        class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-md-gold-dark transition hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-md-bg">
-                                        Enviar e-mail
-                                        <span aria-hidden="true">→</span>
-                                    </a>
-                                </div>
-                            </li>
+                            @if ($emailTexto)
+                                <li class="flex gap-4">
+                                    <span class="md-icon-tile mt-0.5 h-10 w-10 shrink-0"
+                                        aria-hidden="true">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </span>
+                                    <div class="min-w-0">
+                                        <p class="font-medium text-md-text">E-mail</p>
+                                        <p class="mt-1 text-sm text-md-text-muted">{{ $emailTexto }}</p>
+                                        <a href="mailto:{{ $emailTexto }}"
+                                            class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-md-gold-dark transition hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-md-bg">
+                                            Enviar e-mail
+                                            <span aria-hidden="true">→</span>
+                                        </a>
+                                    </div>
+                                </li>
+                            @endif
 
                             <li class="flex gap-4">
                                 <span class="md-icon-tile mt-0.5 h-10 w-10 shrink-0"
@@ -109,6 +110,12 @@
                                 <span class="font-medium text-md-text">Atendimento em casa:</span> sim, desde que tenha
                                 <span class="font-medium text-md-text">tomada</span> e <span
                                     class="font-medium text-md-text">torneira</span> próximas do local da lavagem.
+                            </p>
+                            <p class="mt-3 text-sm">
+                                <a href="{{ route('politicas') }}"
+                                    class="font-semibold text-md-gold-dark underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
+                                    Políticas de atendimento
+                                </a>
                             </p>
                         </div>
                     </div>

@@ -5,6 +5,8 @@ import './faq';
 import './gallery-lightbox';
 import './gallery-projects';
 import { initPhoneMask } from './phone-mask';
+import { initQuoteSimulator } from './quote-simulator';
+import { initGoogleReviews } from './google-reviews';
 
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -14,15 +16,12 @@ function initPageReveal() {
     window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
   if (reducedMotion) return;
 
-  // Fade-in da página ao carregar/trocar de rota (multi-page).
-  // O body começa com opacity-0 via Tailwind no layout.
   requestAnimationFrame(() => {
     document.body?.classList?.add('opacity-100');
   });
 }
 
 function initAos() {
-  // Compatibilidade ESM/UMD: em alguns bundlers o objeto vem em `default`
   const aos = AOS?.default ?? AOS;
 
   const reducedMotion =
@@ -38,20 +37,16 @@ function initAos() {
     disable: reducedMotion,
   });
 
-  // Força a primeira avaliação sem depender do usuário rolar.
-  // Alguns cenários (fontes/imagens/paint) fazem o AOS “acordar” só no 1º scroll.
   const kick = () => {
     aos.refreshHard();
     window.dispatchEvent(new Event('scroll'));
   };
 
-  // 2 RAFs dão tempo do layout estabilizar (fonts/paint) antes do cálculo final.
   requestAnimationFrame(() => {
     kick();
     requestAnimationFrame(kick);
   });
 
-  // Garante que imagens/carrossel não “quebrem” o cálculo das animações
   window.addEventListener(
     'load',
     () => {
@@ -61,18 +56,16 @@ function initAos() {
   );
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener(
-    'DOMContentLoaded',
-    () => {
-      initPageReveal();
-      initAos();
-      initPhoneMask();
-    },
-    { once: true },
-  );
-} else {
+function boot() {
   initPageReveal();
   initAos();
   initPhoneMask();
+  initQuoteSimulator();
+  initGoogleReviews();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot, { once: true });
+} else {
+  boot();
 }
