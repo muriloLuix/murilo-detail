@@ -11,10 +11,8 @@
             <nav class="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Principal">
                 <a href="{{ route('home') }}#inicio" class="md-nav-link">Início</a>
                 <a href="{{ route('servicos') }}" class="md-nav-link">Serviços</a>
-                @if (request()->routeIs('home'))
-                    <a href="#orcamento" class="md-nav-link">Orçamento</a>
-                    <a href="#planos" class="md-nav-link">Planos</a>
-                @endif
+                <a href="{{ route('home') }}#orcamento" class="md-nav-link">Orçamento</a>
+                <a href="{{ route('home') }}#planos" class="md-nav-link">Planos</a>
                 <a href="{{ route('sobre') }}" class="md-nav-link">Sobre</a>
                 <a href="{{ route('contato') }}" class="md-nav-link">Contato</a>
             </nav>
