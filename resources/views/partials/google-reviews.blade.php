@@ -1,22 +1,28 @@
 @php
     $mapsUrl = trim((string) business('google_maps_url', ''));
     $hasGoogleConfig = filled(business('google_places_api_key')) && filled(business('google_place_id'));
-    $showSectionShell = $hasGoogleConfig || $mapsUrl !== '';
+    $showLiveReviews = $hasGoogleConfig || $mapsUrl !== '';
 @endphp
 
-@if ($showSectionShell)
-    <section id="avaliacoes" class="md-section-alt" aria-labelledby="avaliacoes-titulo"
+<section id="avaliacoes" class="md-section-alt" aria-labelledby="avaliacoes-titulo"
+    @if ($showLiveReviews)
         data-google-reviews data-endpoint="{{ url('/api/google-reviews') }}"
-        data-maps-url="{{ $mapsUrl }}">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <header class="mx-auto max-w-2xl text-center" data-aos="fade-up">
-                <p class="md-label">Google</p>
-                <h2 id="avaliacoes-titulo" class="md-heading mt-3">Quem confia, recomenda</h2>
-                <p class="md-lead mt-4">
-                    Confira algumas experiências de clientes que escolheram a Murilo Detail.
-                </p>
-            </header>
+        data-maps-url="{{ $mapsUrl }}"
+    @endif>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header class="mx-auto max-w-2xl text-center" data-aos="fade-up">
+            <p class="md-label">Avaliações</p>
+            <h2 id="avaliacoes-titulo" class="md-heading mt-3">Avaliações dos nossos clientes</h2>
+            <p class="md-lead mt-4">
+                @if ($showLiveReviews)
+                    Confira experiências reais de quem escolheu a Murilo Detail.
+                @else
+                    Em breve, avaliações reais do Google aparecerão aqui. Enquanto isso, agende pelo WhatsApp ou acompanhe o perfil da empresa quando estiver disponível.
+                @endif
+            </p>
+        </header>
 
+        @if ($showLiveReviews)
             <div data-reviews-loading class="mt-10 text-center text-sm text-md-text-muted" hidden>
                 Carregando avaliações…
             </div>
@@ -56,6 +62,18 @@
                     <span aria-hidden="true">→</span>
                 </a>
             </div>
-        </div>
-    </section>
-@endif
+        @else
+            <div class="md-card mx-auto mt-10 max-w-xl p-8 text-center" data-aos="fade-up">
+                <p class="text-base leading-relaxed text-md-text-secondary">
+                    Assim que o Perfil da Empresa no Google estiver configurado, as avaliações reais aparecerão
+                    automaticamente nesta seção — sem depoimentos inventados.
+                </p>
+                <div class="mt-6 flex justify-center">
+                    @include('partials.whatsapp-cta', [
+                        'label' => 'Agendar atendimento pelo WhatsApp',
+                    ])
+                </div>
+            </div>
+        @endif
+    </div>
+</section>

@@ -1,0 +1,23 @@
+{
+  "name": "Murilo Detail",
+  "short_name": "Murilo Detail",
+  "description": "Estética automotiva no Novo Mundo, Curitiba — lavagem detalhada, higienização interna e proteção de pintura.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#f7f5f0",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/murilo-detail-logo-header.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

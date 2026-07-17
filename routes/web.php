@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'landing')->name('home');
 
 Route::get('/servicos', [ServicosController::class, 'index'])->name('servicos');
+Route::get('/servicos/{slug}', [ServicosController::class, 'show'])
+    ->where('slug', '[a-z0-9\-]+')
+    ->name('servicos.show');
 
 Route::view('/sobre', 'sobre')->name('sobre');
 

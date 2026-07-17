@@ -20,7 +20,16 @@
                             class="transition-colors duration-200 hover:text-[#d0ac63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-md-gold">Início</a>
                     </li>
                     <li><a href="{{ route('servicos') }}"
-                            class="transition-colors duration-200 hover:text-[#d0ac63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-md-gold">Serviços</a>
+                            class="transition-colors duration-200 hover:text-[#d0ac63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-md-gold">Pacotes e serviços</a>
+                    </li>
+                    <li><a href="{{ route('servicos.show', 'lavagem-detalhada-curitiba') }}"
+                            class="transition-colors duration-200 hover:text-[#d0ac63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-md-gold">Lavagem detalhada</a>
+                    </li>
+                    <li><a href="{{ route('servicos.show', 'higienizacao-interna-curitiba') }}"
+                            class="transition-colors duration-200 hover:text-[#d0ac63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-md-gold">Higienização interna</a>
+                    </li>
+                    <li><a href="{{ route('servicos.show', 'protecao-pintura-automotiva-curitiba') }}"
+                            class="transition-colors duration-200 hover:text-[#d0ac63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-md-gold">Proteção de pintura</a>
                     </li>
                     <li><a href="{{ route('sobre') }}"
                             class="transition-colors duration-200 hover:text-[#d0ac63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-md-gold">Sobre</a>
@@ -38,9 +47,10 @@
                 <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#d0ac63]">Contato</p>
                 <ul class="mt-4 flex flex-col gap-3 text-sm text-md-text-on-dark-muted" role="list">
                     <li>
-                        <a href="{{ wa_url('Oi! Quero orçar uma lavagem detalhada em Curitiba. Meu bairro: ____. Carro: ____.') }}"
+                        <a href="{{ wa_url() }}"
                             target="_blank" rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 text-white transition-colors duration-200 hover:text-[#d0ac63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-md-gold">
+                            class="inline-flex min-h-11 items-center gap-2 text-white transition-colors duration-200 hover:text-[#d0ac63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-md-gold"
+                            aria-label="Agendar atendimento pelo WhatsApp">
                             <i class="fa-brands fa-whatsapp text-md-whatsapp" aria-hidden="true"></i>
                             WhatsApp
                         </a>

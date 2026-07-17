@@ -4,6 +4,8 @@
     'headerAlign' => 'center',
     'sectionId' => 'servicos',
     'linkVerTodos' => false,
+    'heading' => 'Conheça nossos planos',
+    'lead' => 'Três níveis de cuidado — do uso diário ao acabamento refinado. Atendimento no espaço próprio, com conversa direta.',
 ])
 
 @php
@@ -26,15 +28,15 @@
                 <p class="md-label">Pacotes</p>
                 <h2 id="{{ $sectionId }}-titulo"
                     class="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl">
-                    Estética automotiva com padrão artesanal
+                    {{ $heading }}
                 </h2>
                 <p class="mt-4 text-base leading-relaxed text-md-text-secondary sm:text-lg">
-                    Três níveis de cuidado — do uso diário ao acabamento refinado. Atendimento no meu espaço em Curitiba,
-                    com conversa direta e sem pressa na hora de entregar o carro.
+                    {{ $lead }}
                 </p>
                 @if ($linkVerTodos)
                     <a href="{{ route('servicos') }}"
-                        class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-md-gold-dark transition hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50 focus-visible:ring-offset-2 focus-visible:ring-offset-md-bg-secondary">
+                        class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-md-gold-dark transition hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50 focus-visible:ring-offset-2 focus-visible:ring-offset-md-bg-secondary"
+                        aria-label="Ver pacotes completos de estética automotiva em Curitiba">
                         Ver pacotes completos
                         <span aria-hidden="true">→</span>
                     </a>
@@ -76,13 +78,38 @@
                 @foreach ($adicionais as $item)
                     <li
                         class="flex items-center justify-between gap-4 rounded-xl border border-md-border bg-md-surface px-4 py-3.5 shadow-[var(--shadow-soft)] transition hover:border-md-gold/35 hover:bg-md-surface-hover sm:px-5 sm:py-4">
-                        <span class="text-sm font-medium text-md-text">{{ $item['nome'] }}</span>
+                        @if (! empty($item['slug']))
+                            <a href="{{ route('servicos.show', $item['slug']) }}"
+                                class="text-sm font-medium text-md-text underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50"
+                                aria-label="Conheça {{ $item['nome'] }} em Curitiba">
+                                {{ $item['nome'] }}
+                            </a>
+                        @else
+                            <span class="text-sm font-medium text-md-text">{{ $item['nome'] }}</span>
+                        @endif
                         <span class="shrink-0 text-right text-xs font-semibold tabular-nums text-md-gold-dark">
                             {{ $item['valor'] }}
                         </span>
                     </li>
                 @endforeach
             </ul>
+
+            <p class="mt-8 text-center text-sm text-md-text-muted">
+                <a href="{{ route('servicos.show', 'lavagem-detalhada-curitiba') }}"
+                    class="font-semibold text-md-gold-dark hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
+                    Conheça nossa lavagem detalhada em Curitiba
+                </a>
+                <span class="mx-2 text-md-border" aria-hidden="true">·</span>
+                <a href="{{ route('servicos.show', 'higienizacao-interna-curitiba') }}"
+                    class="font-semibold text-md-gold-dark hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
+                    Higienização interna automotiva
+                </a>
+                <span class="mx-2 text-md-border" aria-hidden="true">·</span>
+                <a href="{{ route('servicos.show', 'protecao-pintura-automotiva-curitiba') }}"
+                    class="font-semibold text-md-gold-dark hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
+                    Proteção de pintura
+                </a>
+            </p>
         </div>
     </div>
 </section>

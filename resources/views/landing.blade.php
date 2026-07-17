@@ -1,15 +1,87 @@
 ﻿@extends('layouts.site')
 
-@section('title', 'Murilo Detail | Estética Automotiva e Lavagem Detalhada em Curitiba')
-@section('meta_description',
-    'Estética automotiva e lavagem detalhada em Curitiba. Limpeza interna e externa, cuidados com pintura, vidros, couro, rodas e acabamentos, com atendimento agendado.')
-@section('canonical', route('home'))
+@php
+    $homeFaqsForSchema = [
+        [
+            'pergunta' => 'Quanto tempo demora uma lavagem detalhada?',
+            'resposta' =>
+                'O tempo varia conforme o pacote e o estado do veículo. Em média, leva de cerca de 1h30 a algumas horas — o prazo é combinado no agendamento.',
+        ],
+        [
+            'pergunta' => 'É necessário agendar o atendimento?',
+            'resposta' =>
+                'Sim. O atendimento é feito com horário marcado para garantir o melhor cuidado com cada veículo.',
+        ],
+        [
+            'pergunta' => 'A Murilo Detail atende fora do Novo Mundo?',
+            'resposta' =>
+                'Sim, mediante agendamento. O atendimento principal é no Novo Mundo, Curitiba, e também há opção de busca e entrega ou atendimento com deslocamento conforme disponibilidade e localização.',
+        ],
+        [
+            'pergunta' => 'Qual é a diferença entre lavagem detalhada e higienização interna?',
+            'resposta' =>
+                'A lavagem detalhada cobre limpeza externa e interna em diferentes níveis de pacote. A higienização interna aprofunda o cuidado do habitáculo e pode incluir adicionais como bancos, pelos ou odores.',
+        ],
+        [
+            'pergunta' => 'A aplicação de cera protege a pintura?',
+            'resposta' =>
+                'Sim. A cera líquida forma uma camada protetora superficial que ajuda no brilho e na manutenção após a lavagem. A durabilidade depende do uso do carro e dos cuidados posteriores.',
+        ],
+        [
+            'pergunta' => 'O serviço pode ser realizado em qualquer veículo?',
+            'resposta' =>
+                'Atendo sedãs, SUVs e a maioria dos veículos de passeio. O pacote e o tempo são definidos conforme o tipo e o estado do carro.',
+        ],
+        [
+            'pergunta' => 'Como saber qual plano é mais indicado?',
+            'resposta' =>
+                'No WhatsApp, descreva o estado do carro e o que mais incomoda (interno, externo ou ambos). Indico o pacote Essencial, Completo ou Premium com base nisso.',
+        ],
+        [
+            'pergunta' => 'Quais formas de pagamento são aceitas?',
+            'resposta' =>
+                'As formas de pagamento são combinadas no momento do agendamento pelo WhatsApp.',
+        ],
+    ];
+@endphp
+
+@section('title', business('seo.home_title'))
+@section('meta_description', business('seo.home_description'))
+@section('canonical', absolute_url('/'))
+@section('og_title', business('seo.og_title'))
+@section('og_description', business('seo.og_description'))
+@section('og_url', absolute_url('/'))
+@section('twitter_title', business('seo.twitter_title'))
+@section('twitter_description', business('seo.twitter_description'))
+
+@push('jsonld')
+    @include('partials.jsonld-home')
+    @php
+        $faqLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => array_map(
+                fn ($f) => [
+                    '@type' => 'Question',
+                    'name' => $f['pergunta'],
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => $f['resposta'],
+                    ],
+                ],
+                $homeFaqsForSchema
+            ),
+        ];
+    @endphp
+    <script type="application/ld+json">
+    {!! json_encode($faqLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}
+    </script>
+@endpush
 
 @section('content')
         @php
             $waBase = wa_base();
-            $waHero = 'Oi! Quero orçar uma lavagem detalhada em Curitiba. Meu bairro: ____. Carro: ____.';
-
+            $waHero = business('whatsapp_default_message');
             $heroImg = asset('images/hero/heroSection.png');
         @endphp
 
@@ -18,24 +90,23 @@
 
             <div class="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:flex lg:min-h-[min(78vh,52rem)] lg:items-center lg:py-16">
                 <div class="grid w-full gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-                    {{-- Bloco editorial (texto) --}}
                     <div class="lg:col-span-6">
                         <div class="max-w-[620px]">
                             <p data-aos="fade-up" class="md-badge">
                                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-md-gold"></span>
-                                Serviço em local próprio • Curitiba e região
+                                Murilo Detail · Novo Mundo, Curitiba
                             </p>
 
                             <h1 data-aos="fade-up" data-aos-delay="90"
                                 class="mt-6 font-[family-name:var(--font-display)] text-[clamp(2.5rem,5vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.045em] text-md-text">
-                                Seu carro limpo, protegido e com aparência de novo em <span class="text-md-gold-dark">Curitiba</span>
+                                Estética Automotiva no <span class="text-md-gold-dark">Novo Mundo</span>, Curitiba
                             </h1>
 
                             <p data-aos="fade-up" data-aos-delay="180"
                                 class="mt-5 max-w-[590px] text-[1.05rem] leading-[1.75] text-md-text-secondary">
-                                Atendimento no meu espaço, com estrutura adequada para um serviço detalhado e seguro para o seu
-                                carro. Cuidado nos detalhes, produtos profissionais e conversa direta — padrão de estética
-                                automotiva e <span class="md-text-strong">lavagem detalhada</span> de verdade.
+                                A Murilo Detail oferece serviços de estética automotiva no bairro Novo Mundo, em Curitiba,
+                                com lavagem detalhada, higienização interna, proteção de pintura e cuidados personalizados
+                                para cada veículo.
                             </p>
 
                             <div id="contato" class="scroll-mt-28 mt-9" data-aos="fade-up" data-aos-delay="270">
@@ -43,15 +114,15 @@
                                     <a href="{{ $waBase }}{{ rawurlencode($waHero) }}"
                                         target="_blank" rel="noopener noreferrer"
                                         class="md-btn-whatsapp min-h-[3.25rem] w-full rounded-2xl px-8 py-4 text-base sm:w-auto sm:min-w-[18rem]"
-                                        aria-label="Chamar no WhatsApp para orçamento">
+                                        aria-label="Agendar atendimento pelo WhatsApp">
                                         <i class="fa-brands fa-whatsapp text-xl text-white" aria-hidden="true"></i>
-                                        Chamar no WhatsApp
+                                        Agendar no WhatsApp
                                         <span aria-hidden="true">→</span>
                                     </a>
 
                                     <div class="grid gap-1">
-                                        <p class="text-sm font-semibold text-md-text-muted">Resposta rápida • Sem compromisso</p>
-                                        <p class="text-sm text-md-text-muted">Orçamento direto no WhatsApp</p>
+                                        <p class="text-sm font-semibold text-md-text-muted">Resposta rápida · Sem compromisso</p>
+                                        <p class="text-sm text-md-text-muted">Atendimento mediante agendamento</p>
                                     </div>
                                 </div>
 
@@ -97,14 +168,14 @@
                         </div>
                     </div>
 
-                    {{-- Mídia (imagem) --}}
                     <div class="lg:col-span-6" data-aos="zoom-in" data-aos-delay="120" data-aos-duration="750">
                         <div class="relative">
                             <div class="pointer-events-none absolute -inset-4 rounded-[2rem] bg-[radial-gradient(600px_380px_at_40%_30%,rgba(238,225,197,0.7),transparent_65%)] blur-2xl"
                                 aria-hidden="true"></div>
                             <figure class="md-hero-media relative">
                                 <img src="{{ $heroImg }}" width="1600" height="1100"
-                                    alt="Carro com brilho após lavagem detalhada e estética automotiva em Curitiba"
+                                    alt="Estética automotiva no Novo Mundo, Curitiba — carro com brilho após lavagem detalhada pela Murilo Detail"
+                                    fetchpriority="high" decoding="async"
                                     class="relative z-0 h-[min(52vh,32rem)] w-full object-cover object-center motion-safe:transition motion-safe:duration-700 motion-safe:ease-out hover:scale-[1.02]" />
                             </figure>
                         </div>
@@ -113,12 +184,16 @@
             </div>
         </section>
 
+        @include('partials.service-links')
+
         @include('partials.pricing.section', [
             'waBase' => $waBase,
             'showHeader' => true,
             'headerAlign' => 'center',
-            'sectionId' => 'servicos',
+            'sectionId' => 'pacotes',
             'linkVerTodos' => true,
+            'heading' => 'Conheça nossos planos',
+            'lead' => 'Três níveis de cuidado — do uso diário ao acabamento refinado. Atendimento no espaço próprio, com conversa direta.',
         ])
 
         @include('partials.quote-simulator')
@@ -130,7 +205,7 @@
             aria-labelledby="resultados-titulo">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <header class="mx-auto max-w-2xl text-center" data-aos="fade-up">
-                    <h2 id="resultados-titulo" class="md-heading">Resultados reais</h2>
+                    <h2 id="resultados-titulo" class="md-heading">Resultados e transformações</h2>
                     <p class="md-lead mt-4">
                         Escolha um veículo e veja os antes e depois de cada projeto
                     </p>
@@ -142,7 +217,7 @@
                             'id' => 'chevette',
                             'nome' => 'Chevette',
                             'cover' => asset('images/resultados/chevette/frenteChevette.jpeg'),
-                            'coverAlt' => 'Chevette — vista frontal após o serviço',
+                            'coverAlt' => 'Chevette após lavagem detalhada e restauração pela Murilo Detail em Curitiba',
                             'itens' => [
                                 [
                                     'combined' => true,
@@ -175,7 +250,7 @@
                             'id' => 'renegade',
                             'nome' => 'Renegade',
                             'cover' => asset('images/resultados/renegade/frenteRenegade.png'),
-                            'coverAlt' => 'Jeep Renegade — vista frontal após o serviço',
+                            'coverAlt' => 'Higienização interna e externa em Jeep Renegade no Novo Mundo, Curitiba',
                             'itens' => [
                                 [
                                     'combined' => true,
@@ -203,7 +278,7 @@
                             'id' => 'onix',
                             'nome' => 'Onix',
                             'cover' => asset('images/resultados/onix/frenteOnix.jpg'),
-                            'coverAlt' => 'Chevrolet Onix — vista frontal após o serviço',
+                            'coverAlt' => 'Chevrolet Onix após lavagem detalhada e aplicação de proteção pela Murilo Detail',
                             'itens' => [
                                 [
                                     'combined' => true,
@@ -249,8 +324,38 @@
             @include('partials.gallery-lightbox-modal')
         </section>
 
+        {{-- Área de atendimento --}}
+        <section id="atendimento-regiao" class="md-section" aria-labelledby="atendimento-regiao-titulo">
+            <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:max-w-4xl">
+                <header class="text-center" data-aos="fade-up">
+                    <h2 id="atendimento-regiao-titulo" class="md-heading">Atendimento no Novo Mundo e região</h2>
+                </header>
+                <p class="mt-6 text-base leading-relaxed text-md-text-secondary sm:text-lg" data-aos="fade-up"
+                    data-aos-delay="60">
+                    A Murilo Detail realiza serviços de estética automotiva no Novo Mundo, em Curitiba, atendendo também
+                    clientes de bairros próximos mediante agendamento. O serviço é realizado com atenção aos detalhes,
+                    produtos adequados para cada superfície e avaliação prévia das necessidades do veículo.
+                </p>
+                <p class="mt-4 text-base leading-relaxed text-md-text-secondary" data-aos="fade-up" data-aos-delay="90">
+                    Também pode haver atendimento com deslocamento ou busca e entrega do veículo, conforme disponibilidade
+                    e localização. Combine os detalhes pelo WhatsApp.
+                </p>
+                <p class="mt-6 text-center" data-aos="fade-up" data-aos-delay="120">
+                    <a href="{{ route('servicos.show', 'lavagem-detalhada-curitiba') }}"
+                        class="text-sm font-semibold text-md-gold-dark hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
+                        Conheça nossa lavagem detalhada em Curitiba
+                    </a>
+                    <span class="mx-2 text-md-border" aria-hidden="true">·</span>
+                    <a href="{{ route('servicos.show', 'higienizacao-interna-curitiba') }}"
+                        class="text-sm font-semibold text-md-gold-dark hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
+                        Higienização interna automotiva
+                    </a>
+                </p>
+            </div>
+        </section>
+
         {{-- Sobre: editorial --}}
-        <section id="sobre" class="md-section" aria-labelledby="sobre-titulo">
+        <section id="sobre" class="md-section-alt" aria-labelledby="sobre-titulo">
             <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
                 <h2 id="sobre-titulo" class="md-heading">Quem está por trás da Murilo Detail</h2>
 
@@ -259,7 +364,8 @@
                         class="sobre-editorial-float mx-auto mb-6 w-full max-w-[280px] md:mx-0 md:mb-4 md:max-w-none"
                         data-aos="zoom-in" data-aos-duration="750">
                         <img src="{{ asset('images/sobre/muriloLavandoCarro.png') }}"
-                            alt="Murilo lavando um carro na Murilo Detail" width="600" height="750" loading="lazy"
+                            alt="Murilo realizando lavagem detalhada na Murilo Detail, Novo Mundo, Curitiba"
+                            width="600" height="750" loading="lazy"
                             decoding="async"
                             class="aspect-[4/5] w-full rounded-2xl object-cover shadow-[var(--shadow-card)] ring-1 ring-md-border" />
                     </figure>
@@ -289,7 +395,7 @@
                             class="font-semibold text-md-text">Vonixx</strong> — shampoo, cera líquida, antibacteriano
                         no
                         interno, microfibra e revitalizador para plásticos quando o veículo pede aquele
-                        acabamento a mais. Estética automotiva feita com conversa direta e mão no serviço.
+                        acabamento a mais.
                     </p>
 
                     <div class="clear-both" aria-hidden="true"></div>
@@ -378,69 +484,28 @@
             </div>
         </section>
 
-        {{-- FAQ --}}
-        <section id="faq" class="md-section-alt"
-            aria-labelledby="faq-titulo">
-            <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:max-w-4xl">
-                <header class="text-center" data-aos="fade-up">
-                    <h2 id="faq-titulo" class="md-heading">Perguntas frequentes</h2>
-                    <p class="md-lead mt-4">
-                        Tire suas dúvidas antes de agendar
-                    </p>
-                </header>
+        @include('partials.faq-section', [
+            'faqs' => $homeFaqsForSchema,
+            'title' => 'Perguntas frequentes',
+            'lead' => 'Tire suas dúvidas antes de agendar',
+            'sectionId' => 'faq',
+            'altBackground' => true,
+        ])
 
-                @php
-                    $faqs = [
-                        [
-                            'pergunta' => 'Você vai até minha casa?',
-                            'resposta' =>
-                                'Sim. Posso atender em casa, desde que tenha tomada e torneira próximas do local da lavagem para conseguir executar o serviço com qualidade.',
-                        ],
-                        [
-                            'pergunta' => 'Precisa agendar?',
-                            'resposta' =>
-                                'Sim. O atendimento é feito com horário marcado para garantir o melhor cuidado com cada veículo.',
-                        ],
-                        [
-                            'pergunta' => 'Quanto tempo demora?',
-                            'resposta' =>
-                                'O tempo varia conforme o serviço escolhido, mas em média leva de 1 a 3 horas.',
-                        ],
-                        [
-                            'pergunta' => 'Quais produtos você utiliza?',
-                            'resposta' =>
-                                'Utilizo produtos de qualidade como Vonixx, incluindo shampoo, cera, antibacterianos, revitalizadores e materiais adequados para cada etapa.',
-                        ],
-                        [
-                            'pergunta' => 'E se chover no dia?',
-                            'resposta' =>
-                                'O carro pode permanecer em local coberto após o serviço, garantindo proteção mesmo em caso de chuva.',
-                        ],
-                    ];
-                @endphp
-
-                <div class="mt-10 flex flex-col gap-3 sm:gap-4" data-faq-root>
-                    @foreach ($faqs as $i => $faq)
-                        <div data-faq-item
-                            class="rounded-2xl border border-md-border bg-md-surface shadow-[var(--shadow-soft)] transition-colors duration-300 hover:border-md-gold/30 [&.is-open]:border-md-gold/40"
-                            data-aos="fade-up" data-aos-delay="{{ min($loop->index * 60, 240) }}">
-                            <button type="button" data-faq-trigger
-                                class="flex w-full items-center justify-between gap-4 p-4 text-left text-base font-semibold text-md-text sm:p-5"
-                                aria-expanded="false" id="faq-trigger-{{ $i }}" aria-controls="faq-panel-{{ $i }}">
-                                <span class="min-w-0 pr-2">{{ $faq['pergunta'] }}</span>
-                                <i data-faq-icon
-                                    class="fa-solid fa-chevron-down shrink-0 text-[0.7rem] text-md-gold-dark"
-                                    aria-hidden="true"></i>
-                            </button>
-                            <div id="faq-panel-{{ $i }}" data-faq-panel role="region" aria-labelledby="faq-trigger-{{ $i }}"
-                                class="overflow-hidden">
-                                <div data-faq-panel-inner
-                                    class="mt-0 border-t border-md-border-light px-4 pb-4 pt-3 text-sm leading-relaxed text-md-text-secondary sm:px-5 sm:pb-5">
-                                    <p>{{ $faq['resposta'] }}</p>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
+        <section id="agendar" class="md-section" aria-labelledby="agendar-titulo">
+            <div class="mx-auto max-w-2xl px-4 text-center sm:px-6" data-aos="fade-up">
+                <h2 id="agendar-titulo" class="md-heading">Agende seu atendimento pelo WhatsApp</h2>
+                <p class="md-lead mt-4">
+                    Informe o bairro, o modelo do carro e o serviço desejado. Retorno direto, sem formulários longos.
+                </p>
+                <div class="mt-8 flex justify-center">
+                    <a href="{{ $waBase }}{{ rawurlencode($waHero) }}" target="_blank" rel="noopener noreferrer"
+                        class="md-btn-whatsapp min-h-[3.25rem] rounded-2xl px-8 py-4 text-base"
+                        aria-label="Agendar atendimento pelo WhatsApp">
+                        <i class="fa-brands fa-whatsapp text-xl text-white" aria-hidden="true"></i>
+                        Agendar no WhatsApp
+                        <span aria-hidden="true">→</span>
+                    </a>
                 </div>
             </div>
         </section>

@@ -1,11 +1,6 @@
 <?php
 
 if (! function_exists('business')) {
-    /**
-     * @param  string|null  $key
-     * @param  mixed  $default
-     * @return mixed
-     */
     function business(?string $key = null, mixed $default = null): mixed
     {
         if ($key === null) {
@@ -23,10 +18,44 @@ if (! function_exists('wa_url')) {
         $base = 'https://wa.me/'.$number;
 
         if ($message === null || $message === '') {
-            return $base;
+            $message = (string) business(
+                'whatsapp_default_message',
+                'Olá! Encontrei a Murilo Detail pelo Google e gostaria de mais informações.'
+            );
         }
 
         return $base.'?text='.rawurlencode($message);
+    }
+}
+
+if (! function_exists('seo_services')) {
+    /**
+     * @return ($slug is null ? array<string, array<string, mixed>> : array<string, mixed>|null)
+     */
+    function seo_services(?string $slug = null): ?array
+    {
+        /** @var array<string, array<string, mixed>> $all */
+        $all = config('seo-services', []);
+
+        if ($slug === null) {
+            return $all;
+        }
+
+        return $all[$slug] ?? null;
+    }
+}
+
+if (! function_exists('absolute_url')) {
+    function absolute_url(string $path = '/'): string
+    {
+        $site = rtrim((string) business('site_url', config('app.url')), '/');
+        $path = '/'.ltrim($path, '/');
+
+        if ($path === '/') {
+            return $site.'/';
+        }
+
+        return $site.$path;
     }
 }
 
@@ -111,6 +140,7 @@ if (! function_exists('array_filter_null')) {
                         $out[$key] = $filtered;
                     }
                 }
+
                 continue;
             }
             $out[$key] = $value;

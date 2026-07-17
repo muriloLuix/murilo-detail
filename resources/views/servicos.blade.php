@@ -31,7 +31,11 @@
         'headerAlign' => 'center',
         'sectionId' => 'pacotes',
         'linkVerTodos' => false,
+        'heading' => 'Conheça nossos planos',
+        'lead' => 'Lavagem detalhada com capricho artesanal — escolha o nível de cuidado e combine adicionais se precisar.',
     ])
+
+    @include('partials.service-links')
 
     <section class="md-section-alt" aria-labelledby="servicos-dif-titulo">
         <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:max-w-4xl">

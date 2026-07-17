@@ -7,6 +7,7 @@ return [
     'phone_display' => '(41) 99540-2028',
     'phone_international' => '+5541995402028',
     'whatsapp_number' => '5541995402028',
+    'whatsapp_default_message' => 'Olá! Encontrei a Murilo Detail pelo Google e gostaria de mais informações.',
 
     'city' => 'Curitiba',
     'state' => 'PR',
@@ -15,20 +16,33 @@ return [
     'country_name' => 'Brasil',
     'locale' => 'pt-BR',
     'currency' => 'BRL',
+    'neighborhood' => 'Novo Mundo',
 
-    'description' =>
-        'Estética automotiva e lavagem detalhada em Curitiba. Limpeza interna e externa, cuidados com pintura, vidros, couro, rodas e acabamentos, com atendimento agendado.',
+    'description' => 'Estética automotiva no Novo Mundo, Curitiba, com lavagem detalhada, higienização interna e proteção de pintura. Agende seu atendimento com a Murilo Detail.',
+
+    'seo' => [
+        'home_title' => 'Murilo Detail | Estética Automotiva no Novo Mundo, Curitiba',
+        'home_description' => 'Estética automotiva no Novo Mundo, Curitiba, com lavagem detalhada, higienização interna e proteção de pintura. Agende seu atendimento com a Murilo Detail.',
+        'og_title' => 'Murilo Detail | Estética Automotiva em Curitiba',
+        'og_description' => 'Lavagem detalhada, higienização interna e proteção automotiva no Novo Mundo, Curitiba.',
+        'twitter_title' => 'Murilo Detail | Estética Automotiva em Curitiba',
+        'twitter_description' => 'Estética automotiva no Novo Mundo, Curitiba.',
+        'robots' => 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1',
+        'author' => 'Murilo Detail',
+        'theme_color' => '#f7f5f0',
+    ],
+
+    'price_range' => 'R$ 100 a R$ 350',
 
     'service_area' => [
         'Curitiba',
+        'Novo Mundo, Curitiba - PR',
         'Curitiba e região',
     ],
 
-    'neighborhood' => 'Novo Mundo',
-
     /*
     |--------------------------------------------------------------------------
-    | URLs públicas (preencher APP_URL no .env)
+    | URLs públicas (preencher APP_URL no .env com o domínio real)
     |--------------------------------------------------------------------------
     */
     'site_url' => rtrim((string) env('APP_URL', 'http://localhost'), '/'),
@@ -37,15 +51,16 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | TODO: preencher quando houver dados oficiais
+    | Dados opcionais — preencher apenas com informações reais
+    | Não exibir placeholders no HTML público.
     |--------------------------------------------------------------------------
     */
-    'public_address' => null, // TODO: endereço completo público (se autorizado)
-    'postal_code' => null, // TODO: CEP
-    'opening_hours' => [], // TODO: horários de funcionamento
-    'google_maps_url' => env('GOOGLE_MAPS_REVIEWS_URL', ''), // URL do perfil / avaliações no Google
-    'instagram_url' => null, // TODO: perfil Instagram
-    'email' => null, // TODO: e-mail público de contato
+    'public_address' => env('PUBLIC_BUSINESS_ADDRESS') ?: null,
+    'postal_code' => env('PUBLIC_BUSINESS_POSTAL_CODE') ?: null,
+    'opening_hours' => [],
+    'google_maps_url' => env('GOOGLE_MAPS_REVIEWS_URL') ?: env('PUBLIC_GOOGLE_BUSINESS_URL', ''),
+    'instagram_url' => env('PUBLIC_INSTAGRAM_URL') ?: null,
+    'email' => env('PUBLIC_BUSINESS_EMAIL') ?: null,
 
     /*
     |--------------------------------------------------------------------------

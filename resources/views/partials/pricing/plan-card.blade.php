@@ -68,7 +68,8 @@
             </div>
 
             <a href="{{ $waBase }}{{ rawurlencode($package['wa_msg']) }}" target="_blank" rel="noopener noreferrer"
-                class="md-btn-whatsapp w-full rounded-xl px-5 py-3">
+                class="md-btn-whatsapp w-full rounded-xl px-5 py-3"
+                aria-label="Agendar {{ $package['nome'] }} pelo WhatsApp">
                 <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
                 Agendar no WhatsApp
             </a>

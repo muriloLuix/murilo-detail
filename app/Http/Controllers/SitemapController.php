@@ -11,12 +11,23 @@ class SitemapController extends Controller
         $base = rtrim((string) business('site_url', config('app.url')), '/');
 
         $urls = [
-            ['loc' => $base.'/', 'priority' => '1.0'],
-            ['loc' => $base.'/servicos', 'priority' => '0.9'],
-            ['loc' => $base.'/sobre', 'priority' => '0.8'],
-            ['loc' => $base.'/contato', 'priority' => '0.8'],
-            ['loc' => $base.'/politicas-de-atendimento', 'priority' => '0.5'],
+            ['loc' => $base.'/', 'priority' => '1.0', 'changefreq' => 'weekly'],
+            ['loc' => $base.'/servicos', 'priority' => '0.9', 'changefreq' => 'weekly'],
         ];
+
+        foreach (array_keys(seo_services() ?? []) as $slug) {
+            $urls[] = [
+                'loc' => $base.'/servicos/'.$slug,
+                'priority' => '0.85',
+                'changefreq' => 'monthly',
+            ];
+        }
+
+        $urls = array_merge($urls, [
+            ['loc' => $base.'/sobre', 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => $base.'/contato', 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => $base.'/politicas-de-atendimento', 'priority' => '0.4', 'changefreq' => 'yearly'],
+        ]);
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n";
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
@@ -24,7 +35,7 @@ class SitemapController extends Controller
         foreach ($urls as $url) {
             $xml .= "  <url>\n";
             $xml .= '    <loc>'.e($url['loc'])."</loc>\n";
-            $xml .= '    <changefreq>weekly</changefreq>'."\n";
+            $xml .= '    <changefreq>'.($url['changefreq'] ?? 'weekly')."</changefreq>\n";
             $xml .= '    <priority>'.$url['priority']."</priority>\n";
             $xml .= "  </url>\n";
         }
