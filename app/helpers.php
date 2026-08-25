@@ -14,7 +14,7 @@ if (! function_exists('business')) {
 if (! function_exists('wa_url')) {
     function wa_url(?string $message = null): string
     {
-        $number = (string) business('whatsapp_number', '5541995402028');
+        $number = (string) business('whatsapp_number', '5541987933560');
         $base = 'https://wa.me/'.$number;
 
         if ($message === null || $message === '') {
@@ -51,6 +51,10 @@ if (! function_exists('absolute_url')) {
         $site = rtrim((string) business('site_url', config('app.url')), '/');
         $path = '/'.ltrim($path, '/');
 
+        // Normaliza barra final: /servicos/ e /servicos devem gerar o MESMO
+        // canonical, senão o Google enxerga duas URLs para a mesma página.
+        $path = $path === '/' ? '/' : rtrim($path, '/');
+
         if ($path === '/') {
             return $site.'/';
         }
@@ -63,7 +67,7 @@ if (! function_exists('wa_base')) {
     /** Prefixo para concatenar mensagem já encoded (compatível com rawurlencode nas views). */
     function wa_base(): string
     {
-        return 'https://wa.me/'.business('whatsapp_number', '5541995402028').'?text=';
+        return 'https://wa.me/'.business('whatsapp_number', '5541987933560').'?text=';
     }
 }
 

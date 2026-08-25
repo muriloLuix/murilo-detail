@@ -1,7 +1,11 @@
 # Contexto do Projeto — Murilo Detail
 
 ## 1) O que é o projeto
-**Murilo Detail** é um site (landing page) com base em **Laravel + Blade + Tailwind CSS** para divulgar e vender serviços de **estética automotiva residencial** (atendimento em casa) em **Curitiba e região**. Além da landing, o projeto deve estar pronto para um “sistema simples” evolutivo (ex: formulário de contato, cadastro/gestão básica de conteúdo no futuro), sem virar um app pesado.
+**Murilo Detail** é um site (landing page) com base em **Laravel + Blade + Tailwind CSS** para divulgar e vender serviços de **estética automotiva** em **Curitiba e região**. Além da landing, o projeto deve estar pronto para um “sistema simples” evolutivo (ex: formulário de contato, cadastro/gestão básica de conteúdo no futuro), sem virar um app pesado.
+
+> **Modelo de atendimento (atualizado em 2026-08-25).** O serviço é executado em **espaço próprio, no bairro Novo Mundo, em Curitiba, com garagem coberta**. Além disso, existe a opção de **busca e entrega do veículo** conforme a região (gratuita em algumas, com custo de deslocamento ida/volta em outras).
+>
+> São **duas opções**, não uma só. Nunca descreva o negócio como "atendimento em casa"/"lavagem a domicílio" como se fosse o único ou o principal formato — isso confunde o cliente. Versões anteriores deste documento tratavam o serviço residencial como diferencial central; isso **não** corresponde mais ao negócio nem ao site.
 
 O produto principal não é “um site bonito”; é um funil direto que transforma visitas orgânicas (SEO local) e visitas de indicação em **conversas no WhatsApp** e **agendamentos**.
 
@@ -16,7 +20,7 @@ Toda decisão de UI, copy e estrutura deve responder a: “isso aumenta a chance
 ## 3) Público-alvo
 - Pessoas em **Curitiba e região** que:
   - Querem manter o carro limpo e conservado
-  - Valorizam praticidade (atendimento em casa)
+  - Valorizam praticidade (espaço próprio com garagem coberta, ou busca e entrega do veículo)
   - Procuram custo-benefício e capricho (não luxo/premium extremo, nem serviço amador)
 - Perfil típico:
   - Donos de carro do dia a dia
@@ -28,7 +32,7 @@ A landing deve ser construída em seções claras, com headings corretos e CTAs 
 
 1) **Hero (acima da dobra)**
    - H1 único com foco local (Curitiba)
-   - Uma frase direta do que é: estética automotiva em casa
+   - Uma frase direta do que é: estética automotiva no Novo Mundo, Curitiba
    - Benefícios objetivos: conservação, higiene, praticidade
    - CTA principal WhatsApp (“Orçar no WhatsApp”)
    - Microcopy: tempo de resposta / atendimento direto
@@ -62,7 +66,7 @@ A landing deve ser construída em seções claras, com headings corretos e CTAs 
    - Reforçar:
      - atendimento direto com o cliente
      - cuidado nos detalhes
-     - serviço feito em casa (o diferencial central)
+     - atendimento direto em espaço próprio, com opção de busca e entrega
 
 7) **CTA WhatsApp fixo**
    - Sempre visível, acessível, sem atrapalhar navegação
@@ -73,14 +77,14 @@ A landing deve ser construída em seções claras, com headings corretos e CTAs 
      - Quanto tempo demora?
      - O que está incluso em cada serviço?
      - Atende quais bairros/regiões?
-     - Precisa de água/energia no local?
+     - Como funciona a busca e entrega do veículo?
      - Formas de pagamento?
      - Como funciona o agendamento?
 
 ## 5) Estratégia de SEO (foco local)
 O site deve ser construído para ranquear em buscas locais e de intenção comercial. Regras práticas:
 
-- **SEO local acima de tudo**: deixar claro “Curitiba e região”, atendimento em casa e serviços específicos.
+- **SEO local acima de tudo**: deixar claro “Curitiba e região”, o bairro Novo Mundo e serviços específicos.
 - **Sem keyword stuffing**: usar termos de forma natural em headings e copy.
 - **Páginas/Seções com intenção**:
   - Se for apenas 1 landing, as seções precisam ter textos curtos porém informativos.
@@ -91,7 +95,7 @@ Palavras-chave e variações (usar com naturalidade):
 - “lavagem detalhada Curitiba”
 - “polimento automotivo Curitiba”
 - “higienização automotiva Curitiba”
-- “lavagem automotiva em casa Curitiba”
+- “estética automotiva Novo Mundo Curitiba”
 - “detalhamento automotivo Curitiba”
 
 Requisitos técnicos obrigatórios:
@@ -99,7 +103,7 @@ Requisitos técnicos obrigatórios:
 - Meta tags completas: title, description, canonical, robots.
 - Open Graph e Twitter Card.
 - Imagens com alt específico + width/height + lazy-loading fora da dobra.
-- JSON-LD schema.org `LocalBusiness` com área atendida (Curitiba e região) e lista de serviços.
+- JSON-LD schema.org com área atendida (Curitiba e região) e lista de serviços. O tipo usado no código é `AutoWash` (subtipo de `LocalBusiness`, mais específico) — ver `resources/views/partials/jsonld-home.blade.php`.
 - Preparar suporte a sitemap (rotas públicas) e robots.txt.
 
 ## 6) Estratégia de conversão
@@ -113,7 +117,7 @@ Regras de CTA:
   - como botão fixo
 - Texto de CTA deve ser específico:
   - “Orçar no WhatsApp”
-  - “Agendar atendimento em casa”
+  - “Agendar atendimento”
   - “Tirar dúvidas no WhatsApp”
 - Mensagem pré-preenchida deve pedir o mínimo necessário para orçamento:
   - serviço desejado
@@ -140,13 +144,14 @@ Tom e estilo:
 O que escrever:
 - O que está incluso (passo a passo em bullets quando necessário)
 - O que o cliente ganha (higiene, conservação, praticidade)
-- Como funciona o atendimento em casa (logística simples, o que precisa no local)
+- Como funciona o atendimento: onde é feito (espaço próprio, Novo Mundo) e como funciona a busca e entrega
 
 ## 8) Diferenciais do negócio (o que precisa ficar explícito)
 Este projeto vende diferenciais específicos, não “branding genérico”:
 - **Atendimento personalizado**: conversa direta com o profissional, sem repasse.
 - **Cuidado nos detalhes**: processos claros (pré-lavagem, alta pressão, cera, higienização antibacteriana).
-- **Serviço feito em casa**: o cliente não perde tempo indo até uma estética; isso é o argumento central.
+- **Espaço próprio com garagem coberta**: mais controle do resultado e o carro protegido na entrega, mesmo com chuva.
+- **Busca e entrega opcional**: quem prefere não se deslocar tem essa alternativa, conforme a região.
 - **Custo-benefício**: posicionamento intermediário (caprichado e profissional, sem preço de “estética premium”).
 
 ## Diretrizes finais (para qualquer implementação)

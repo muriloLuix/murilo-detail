@@ -3,7 +3,18 @@
 @section('title', 'Sobre Murilo Detail | Estética automotiva e lavagem detalhada em Curitiba')
 @section('meta_description',
     'Conheça o Murilo Detail: mais de 5 anos com carros, estética automotiva em Curitiba, lavagem detalhada no Novo Mundo com Vonixx, atendimento direto e estrutura coberta. Chame no WhatsApp.')
-@section('canonical', route('sobre'))
+@section('canonical', absolute_url('/sobre'))
+
+@push('jsonld')
+    @include('partials.jsonld-page', [
+        'breadcrumbs' => [
+            ['label' => 'Início', 'url' => absolute_url('/')],
+            ['label' => 'Sobre', 'url' => absolute_url('/sobre')],
+        ],
+        'pageName' => 'Sobre a Murilo Detail',
+        'pageDesc' => 'Quem está por trás da Murilo Detail, como o serviço é feito, onde acontece o atendimento e quais produtos são usados.',
+    ])
+@endpush
 
 @section('content')
     @php
@@ -13,33 +24,43 @@
         $imgMuriloTrabalhando = asset('images/sobre/muriloLavandoCarro.png');
     @endphp
 
-    <section class="md-page-hero py-14 sm:py-20" aria-labelledby="sobre-hero-titulo">
+    <section class="md-page-hero py-12 sm:py-16" aria-labelledby="sobre-hero-titulo">
         <div class="md-page-hero-glow" aria-hidden="true"></div>
-        <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:max-w-4xl" data-aos="fade-up">
-            <p class="md-badge">
-                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-md-gold"></span>
-                Estética automotiva Curitiba • lavagem detalhada de verdade
-            </p>
-            <h1 id="sobre-hero-titulo"
-                class="mt-6 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl lg:text-[2.65rem] lg:leading-tight">
-                Sobre Murilo Detail
-            </h1>
-            <p class="mt-5 text-base leading-relaxed text-md-text-secondary sm:text-lg">
-                Mais do que uma lavagem — cuidado real com cada detalhe do seu carro.
-            </p>
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            @include('partials.breadcrumb', [
+                'items' => [
+                    ['label' => 'Início', 'url' => route('home')],
+                    ['label' => 'Sobre', 'url' => route('sobre')],
+                ],
+            ])
+
+            <div class="mx-auto mt-8 max-w-3xl text-center lg:max-w-4xl" data-aos="fade-up">
+                <p class="md-badge">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-md-gold"></span>
+                    Estética automotiva Curitiba • lavagem detalhada de verdade
+                </p>
+                <h1 id="sobre-hero-titulo"
+                    class="mt-6 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl lg:text-[2.65rem] lg:leading-tight">
+                    Sobre Murilo Detail
+                </h1>
+                <p class="mt-5 text-base leading-relaxed text-md-text-secondary sm:text-lg">
+                    Mais do que uma lavagem — cuidado real com cada detalhe do seu carro.
+                </p>
+            </div>
         </div>
     </section>
 
     <section class="md-section-alt" aria-labelledby="sobre-historia-titulo">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-                <div class="relative order-2 lg:order-none" data-aos="zoom-in" data-aos-duration="750">
+                <div class="relative order-2 mx-auto w-full max-w-[280px] sm:max-w-[320px] lg:order-none lg:mx-0 lg:max-w-[360px] lg:justify-self-center"
+                    data-aos="zoom-in" data-aos-duration="750">
                     <div class="pointer-events-none absolute -inset-3 rounded-3xl bg-md-gold-soft/70 blur-2xl"
                         aria-hidden="true"></div>
                     <figure class="md-hero-media relative">
-                        <img src="{{ $imgMuriloTrabalhando }}" width="1200" height="900"
+                        <img src="{{ $imgMuriloTrabalhando }}" width="720" height="960"
                             alt="Murilo realizando estética automotiva na Murilo Detail"
-                            class="relative z-0 aspect-[4/3] w-full object-cover object-center sm:aspect-[3/2] lg:aspect-[4/3]" />
+                            class="relative z-0 aspect-[3/4] w-full object-cover object-top" />
                     </figure>
                 </div>
                 <div class="order-1 min-w-0 lg:order-none" data-aos="fade-up">
@@ -264,7 +285,7 @@
             </header>
             <ul class="mt-10 grid gap-5 md:grid-cols-3" role="list">
                 <li class="md-card md-card-hover p-6 text-center" data-aos="fade-up" data-aos-delay="0">
-                    <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-md-gold-soft text-md-gold-dark"
+                    <span class="md-icon-tile mx-auto h-12 w-12 rounded-full text-lg"
                         aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
                     <h3 class="mt-4 text-base font-semibold text-md-text">Rotina de carro limpo</h3>
                     <p class="mt-2 text-sm leading-relaxed text-md-text-secondary">
@@ -272,7 +293,7 @@
                     </p>
                 </li>
                 <li class="md-card md-card-hover p-6 text-center" data-aos="fade-up" data-aos-delay="90">
-                    <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-md-gold-soft text-md-gold-dark"
+                    <span class="md-icon-tile mx-auto h-12 w-12 rounded-full text-lg"
                         aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
                     <h3 class="mt-4 text-base font-semibold text-md-text">Mania de detalhe</h3>
                     <p class="mt-2 text-sm leading-relaxed text-md-text-secondary">
@@ -280,7 +301,7 @@
                     </p>
                 </li>
                 <li class="md-card md-card-hover p-6 text-center" data-aos="fade-up" data-aos-delay="180">
-                    <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-md-gold-soft text-md-gold-dark"
+                    <span class="md-icon-tile mx-auto h-12 w-12 rounded-full text-lg"
                         aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
                     <h3 class="mt-4 text-base font-semibold text-md-text">Praticidade com respeito</h3>
                     <p class="mt-2 text-sm leading-relaxed text-md-text-secondary">

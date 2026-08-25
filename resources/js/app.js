@@ -1,6 +1,5 @@
 import './bootstrap';
 import './counter';
-import './carousel';
 import './faq';
 import './gallery-lightbox';
 import './gallery-projects';

@@ -3,25 +3,45 @@
 @section('title', 'Serviços de estética automotiva e lavagem detalhada em Curitiba | Murilo Detail')
 @section('meta_description',
     'Pacotes de estética automotiva em Curitiba: Pacote Essencial, Pacote Completo e Pacote Premium. Valores para sedã e SUV. Agende pelo WhatsApp.')
-@section('canonical', route('servicos'))
+@section('canonical', absolute_url('/servicos'))
+
+@push('jsonld')
+    @include('partials.jsonld-page', [
+        'breadcrumbs' => [
+            ['label' => 'Início', 'url' => absolute_url('/')],
+            ['label' => 'Serviços e pacotes', 'url' => absolute_url('/servicos')],
+        ],
+        'pageName' => 'Pacotes de estética automotiva em Curitiba',
+        'pageDesc' => 'Pacote Essencial, Completo e Premium com valores para sedã e SUV, além dos serviços adicionais da Murilo Detail.',
+    ])
+@endpush
 
 @section('content')
     @php
         $waBase = wa_base();
     @endphp
 
-    <section class="md-page-hero py-14 sm:py-16" aria-labelledby="servicos-pagina-titulo">
+    <section class="md-page-hero py-12 sm:py-16" aria-labelledby="servicos-pagina-titulo">
         <div class="md-page-hero-glow" aria-hidden="true"></div>
-        <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6" data-aos="fade-up">
-            <p class="md-label">Murilo Detail</p>
-            <h1 id="servicos-pagina-titulo"
-                class="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl">
-                Pacotes de estética automotiva
-            </h1>
-            <p class="md-lead mt-4">
-                Lavagem detalhada com capricho artesanal em <span class="md-text-strong">Curitiba</span> —
-                escolha o nível de cuidado e combine adicionais se precisar.
-            </p>
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            @include('partials.breadcrumb', [
+                'items' => [
+                    ['label' => 'Início', 'url' => route('home')],
+                    ['label' => 'Serviços e pacotes', 'url' => route('servicos')],
+                ],
+            ])
+
+            <div class="mx-auto mt-8 max-w-3xl text-center" data-aos="fade-up">
+                <p class="md-label">Murilo Detail</p>
+                <h1 id="servicos-pagina-titulo"
+                    class="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl">
+                    Pacotes de estética automotiva
+                </h1>
+                <p class="md-lead mt-4">
+                    Lavagem detalhada com capricho artesanal em <span class="md-text-strong">Curitiba</span> —
+                    escolha o nível de cuidado e combine adicionais se precisar.
+                </p>
+            </div>
         </div>
     </section>
 

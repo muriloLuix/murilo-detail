@@ -3,7 +3,18 @@
 @section('title', 'Contato | Estética automotiva em Curitiba — Murilo Detail')
 @section('meta_description',
     'Entre em contato com a Murilo Detail em Curitiba: WhatsApp, localização, e formulário para orçamento e dúvidas. Atendimento direto.')
-@section('canonical', route('contato'))
+@section('canonical', absolute_url('/contato'))
+
+@push('jsonld')
+    @include('partials.jsonld-page', [
+        'breadcrumbs' => [
+            ['label' => 'Início', 'url' => absolute_url('/')],
+            ['label' => 'Contato', 'url' => absolute_url('/contato')],
+        ],
+        'pageName' => 'Contato — Murilo Detail',
+        'pageDesc' => 'Fale com a Murilo Detail pelo WhatsApp ou pelo formulário: orçamento, agendamento e dúvidas sobre estética automotiva em Curitiba.',
+    ])
+@endpush
 
 @section('content')
     @php
@@ -19,28 +30,36 @@
             'https://www.google.com/maps?q=Novo%20Mundo%20Curitiba%20PR&output=embed';
     @endphp
 
-    <section class="md-page-hero py-14 sm:py-20"
-        aria-labelledby="contato-titulo">
+    <section class="md-page-hero py-12 sm:py-16" aria-labelledby="contato-titulo">
         <div class="md-page-hero-glow" aria-hidden="true"></div>
 
-        <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8" data-aos="fade-up">
-            <p class="md-label">Contato</p>
-            <h1 id="contato-titulo"
-                class="mt-4 font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-md-text sm:text-5xl">
-                Fale direto comigo
-            </h1>
-            <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-md-text-secondary sm:text-lg">
-                Orçamento, dúvidas e agendamento. Se preferir, me chama no WhatsApp — resposta rápida.
-            </p>
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            @include('partials.breadcrumb', [
+                'items' => [
+                    ['label' => 'Início', 'url' => route('home')],
+                    ['label' => 'Contato', 'url' => route('contato')],
+                ],
+            ])
 
-            <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <a href="{{ $waBase }}{{ rawurlencode($waMsg) }}" target="_blank" rel="noopener noreferrer"
-                    class="md-btn-whatsapp w-full rounded-2xl px-8 py-4 text-base sm:w-auto sm:min-w-[18rem]">
-                    <i class="fa-brands fa-whatsapp text-xl text-white" aria-hidden="true"></i>
-                    Chamar no WhatsApp
-                    <span aria-hidden="true">→</span>
-                </a>
-                <p class="text-sm font-medium text-md-text-muted">Sem compromisso • Atendimento direto</p>
+            <div class="mx-auto mt-8 max-w-4xl text-center" data-aos="fade-up">
+                <p class="md-label">Contato</p>
+                <h1 id="contato-titulo"
+                    class="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl lg:text-[2.65rem] lg:leading-tight">
+                    Fale direto comigo
+                </h1>
+                <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-md-text-secondary sm:text-lg">
+                    Orçamento, dúvidas e agendamento. Se preferir, me chama no WhatsApp — resposta rápida.
+                </p>
+
+                <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                    <a href="{{ $waBase }}{{ rawurlencode($waMsg) }}" target="_blank" rel="noopener noreferrer"
+                        class="md-btn-whatsapp w-full rounded-2xl px-8 py-4 text-base sm:w-auto sm:min-w-[18rem]">
+                        <i class="fa-brands fa-whatsapp text-xl text-white" aria-hidden="true"></i>
+                        Chamar no WhatsApp
+                        <span aria-hidden="true">→</span>
+                    </a>
+                    <p class="text-sm font-medium text-md-text-muted">Sem compromisso • Atendimento direto</p>
+                </div>
             </div>
         </div>
     </section>
@@ -106,12 +125,32 @@
                         </ul>
 
                         <div class="mt-8 border-t border-md-border-light pt-6">
-                            <p class="text-sm leading-relaxed text-md-text-secondary">
-                                <span class="font-medium text-md-text">Atendimento em casa:</span> sim, desde que tenha
-                                <span class="font-medium text-md-text">tomada</span> e <span
-                                    class="font-medium text-md-text">torneira</span> próximas do local da lavagem.
+                            <p class="text-xs font-semibold uppercase tracking-wide text-md-text-muted">
+                                Como funciona o atendimento
                             </p>
-                            <p class="mt-3 text-sm">
+                            <ul class="mt-4 grid gap-4" role="list">
+                                <li class="flex gap-3">
+                                    <span class="md-icon-tile mt-0.5 h-8 w-8 shrink-0 rounded-lg" aria-hidden="true">
+                                        <i class="fa-solid fa-warehouse text-xs"></i>
+                                    </span>
+                                    <p class="text-sm leading-relaxed text-md-text-secondary">
+                                        <span class="font-medium text-md-text">No meu espaço:</span> atendimento no
+                                        bairro Novo Mundo, em Curitiba, com garagem coberta — o carro fica protegido
+                                        durante o serviço e na hora de buscar.
+                                    </p>
+                                </li>
+                                <li class="flex gap-3">
+                                    <span class="md-icon-tile mt-0.5 h-8 w-8 shrink-0 rounded-lg" aria-hidden="true">
+                                        <i class="fa-solid fa-truck text-xs"></i>
+                                    </span>
+                                    <p class="text-sm leading-relaxed text-md-text-secondary">
+                                        <span class="font-medium text-md-text">Busca e entrega:</span> disponível
+                                        conforme a sua localização. Em algumas regiões sai sem custo; para trechos
+                                        maiores, combinamos apenas o deslocamento (ida e volta).
+                                    </p>
+                                </li>
+                            </ul>
+                            <p class="mt-5 text-sm">
                                 <a href="{{ route('politicas') }}"
                                     class="font-semibold text-md-gold-dark underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
                                     Políticas de atendimento

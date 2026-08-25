@@ -33,12 +33,14 @@ class ContatoController extends Controller
         try {
             $to = config('mail.from.address');
             if (is_string($to) && $to !== '') {
-                $subject = $data['assunto'] ?: 'Novo contato pelo site';
+                // Campos nullable: quando não enviados, a chave nem existe em $data
+                // (Request::validate() só inclui o que veio na requisição).
+                $subject = ($data['assunto'] ?? null) ?: 'Novo contato pelo site';
 
                 Mail::raw(
                     "Nome: {$data['nome']}\n".
-                    "Telefone: ".($data['telefone'] ?: '-')."\n".
-                    "Email: ".($data['email'] ?: '-')."\n\n".
+                    'Telefone: '.(($data['telefone'] ?? null) ?: '-')."\n".
+                    'Email: '.(($data['email'] ?? null) ?: '-')."\n\n".
                     "Mensagem:\n{$data['mensagem']}\n",
                     fn ($message) => $message->to($to)->subject($subject),
                 );
@@ -52,4 +54,3 @@ class ContatoController extends Controller
         return back()->with('contato_ok', true);
     }
 }
-

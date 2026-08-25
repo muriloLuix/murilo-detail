@@ -87,7 +87,7 @@ return [
         ['nome' => 'Hidratação de couro', 'valor' => 'a partir de R$ 50', 'slug' => 'higienizacao-interna-curitiba'],
         ['nome' => 'Lavagem de motor', 'valor' => 'a partir de R$ 50', 'slug' => 'limpeza-motor-curitiba'],
         ['nome' => 'Cristalização de para-brisa', 'valor' => 'a partir de R$ 40', 'slug' => 'protecao-pintura-automotiva-curitiba'],
-        ['nome' => 'Atendimento delivery', 'valor' => 'taxa sob avaliação'],
+        ['nome' => 'Busca e entrega do veículo', 'valor' => 'conforme a região'],
     ],
 
 ];

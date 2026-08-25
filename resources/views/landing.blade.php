@@ -186,22 +186,135 @@
 
         @include('partials.service-links')
 
-        @include('partials.pricing.section', [
-            'waBase' => $waBase,
-            'showHeader' => true,
-            'headerAlign' => 'center',
-            'sectionId' => 'pacotes',
-            'linkVerTodos' => true,
-            'heading' => 'Conheça nossos planos',
-            'lead' => 'Três níveis de cuidado — do uso diário ao acabamento refinado. Atendimento no espaço próprio, com conversa direta.',
-        ])
+        {{-- COMO FUNCIONA — explica a mecânica (e onde o serviço acontece) ANTES de falar de preço.
+             Absorve a antiga seção "Atendimento no Novo Mundo e região", que repetia esta informação. --}}
+        <section id="como-funciona" class="md-section-alt" aria-labelledby="como-funciona-titulo">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <header class="mx-auto max-w-2xl text-center" data-aos="fade-up">
+                    <p class="md-label">Passo a passo</p>
+                    <h2 id="como-funciona-titulo" class="md-heading mt-3">Como funciona o atendimento</h2>
+                    <p class="md-lead mt-4">
+                        Do primeiro contato até a entrega do carro
+                    </p>
+                </header>
 
-        @include('partials.quote-simulator')
+                @php
+                    $passosTimeline = [
+                        [
+                            'icone' => 'fa-brands fa-whatsapp',
+                            'titulo' => 'Contato',
+                            'texto' => 'Você chama no WhatsApp e escolhe o serviço',
+                        ],
+                        [
+                            'icone' => 'fa-solid fa-calendar-check',
+                            'titulo' => 'Agendamento',
+                            'texto' => 'Marcamos um horário que funcione para você',
+                        ],
+                        [
+                            'icone' => 'fa-solid fa-car',
+                            'titulo' => 'Atendimento',
+                            'texto' =>
+                                'Você leva o carro até meu espaço no Novo Mundo ou, dependendo da localização, eu busco e devolvo o veículo.',
+                        ],
+                        [
+                            'icone' => 'fa-solid fa-circle-check',
+                            'titulo' => 'Finalização',
+                            'texto' =>
+                                'O carro é entregue limpo, protegido e pode ficar em local coberto',
+                        ],
+                    ];
+                @endphp
 
-        @include('partials.maintenance-plans')
+                <div class="relative mx-auto mt-14 md:mt-16">
+                    {{--
+                        A <ol> abaixo usa overflow-x-auto (scroll horizontal). Por especificação CSS,
+                        quando overflow-x != visible e overflow-y não é definido, overflow-y é
+                        computado como "auto" também — ou seja, a lista vira uma caixa que recorta
+                        verticalmente. Os círculos numerados usam `ring-*` (box-shadow), que sangra
+                        para fora da caixa do elemento; sem padding-top na <ol>, esse anel ficava
+                        cortado na borda superior. O pt-2 abaixo dá esse respiro; a linha decorativa
+                        precisa acompanhar o deslocamento para continuar centralizada nos círculos.
+                    --}}
+                    <div class="pointer-events-none absolute left-6 right-6 top-[1.95rem] z-0 h-px bg-gradient-to-r from-transparent via-md-gold/70 to-transparent"
+                        aria-hidden="true"></div>
 
-        {{-- RESULTADOS / GALERIA --}}
-        <section id="resultados" class="md-section-alt"
+                    <ol class="relative z-10 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-1 pb-4 pt-2 [-ms-overflow-style:none] [scrollbar-width:none] overscroll-x-contain [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar-thumb]:bg-transparent"
+                        role="list" aria-label="Passo a passo do atendimento">
+                        @foreach ($passosTimeline as $passo)
+                            <li class="snap-start" data-aos="fade-up" data-aos-delay="{{ min($loop->index * 80, 240) }}">
+                                <div class="w-[min(82vw,18rem)] sm:w-[18rem] md:w-[16rem] lg:w-[15.5rem]">
+                                    <div class="flex items-start gap-4">
+                                        <span
+                                            class="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-md-gold-border bg-md-surface text-base text-md-gold-dark shadow-[var(--shadow-soft)] ring-[3px] ring-md-bg-soft transition duration-300 ease-out hover:border-md-gold hover:bg-md-gold-soft md:h-12 md:w-12 md:text-lg md:ring-4">
+                                            <i class="{{ $passo['icone'] }}" aria-hidden="true"></i>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <h3 class="text-sm font-semibold tracking-wide text-md-text">
+                                                {{ $passo['titulo'] }}</h3>
+                                            <p class="mt-1.5 text-sm leading-relaxed text-md-text-secondary">
+                                                {{ $passo['texto'] }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        @endforeach
+                    </ol>
+                    <p class="mt-3 text-center text-xs text-md-text-muted">Arraste para o lado para ver o passo a passo.</p>
+                </div>
+
+                {{-- Onde o serviço acontece: as DUAS opções lado a lado, sem dar a entender que é só delivery --}}
+                <div class="mt-14 grid gap-5 sm:grid-cols-2 sm:gap-6" data-aos="fade-up">
+                    <div class="md-card md-card-hover flex h-full flex-col p-6">
+                        <span class="md-icon-tile h-11 w-11" aria-hidden="true">
+                            <i class="fa-solid fa-warehouse"></i>
+                        </span>
+                        <h3 class="mt-4 font-[family-name:var(--font-display)] text-lg font-bold text-md-text">
+                            No meu espaço
+                        </h3>
+                        <p class="mt-2 text-sm leading-relaxed text-md-text-secondary">
+                            Atendimento no bairro <span class="md-text-strong">Novo Mundo</span>, em Curitiba, com
+                            <span class="md-text-strong">garagem coberta</span> — mais controle do resultado e o carro
+                            protegido na hora de buscar, mesmo se chover logo depois.
+                        </p>
+                    </div>
+
+                    <div class="md-card md-card-hover flex h-full flex-col p-6">
+                        <span class="md-icon-tile h-11 w-11" aria-hidden="true">
+                            <i class="fa-solid fa-truck"></i>
+                        </span>
+                        <h3 class="mt-4 font-[family-name:var(--font-display)] text-lg font-bold text-md-text">
+                            Busca e entrega
+                        </h3>
+                        <p class="mt-2 text-sm leading-relaxed text-md-text-secondary">
+                            Prefere não se deslocar? Dependendo da região, eu
+                            <span class="md-text-strong">busco e devolvo o veículo</span>. Em algumas regiões sai sem
+                            custo; para trechos maiores, combinamos apenas o deslocamento (ida e volta).
+                        </p>
+                    </div>
+                </div>
+
+                <p class="mx-auto mt-10 max-w-3xl text-center text-sm leading-relaxed text-md-text-secondary"
+                    data-aos="fade-up">
+                    A Murilo Detail atende também clientes de bairros próximos mediante agendamento, com avaliação prévia
+                    das necessidades do veículo e produtos adequados para cada superfície.
+                </p>
+
+                <p class="mt-6 text-center" data-aos="fade-up">
+                    <a href="{{ route('servicos.show', 'lavagem-detalhada-curitiba') }}"
+                        class="text-sm font-semibold text-md-gold-dark hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
+                        Conheça nossa lavagem detalhada em Curitiba
+                    </a>
+                    <span class="mx-2 text-md-border" aria-hidden="true">·</span>
+                    <a href="{{ route('servicos.show', 'higienizacao-interna-curitiba') }}"
+                        class="text-sm font-semibold text-md-gold-dark hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
+                        Higienização interna automotiva
+                    </a>
+                </p>
+            </div>
+        </section>
+
+        {{-- RESULTADOS / GALERIA — prova visual antes de apresentar preço --}}
+        <section id="resultados" class="md-section"
             aria-labelledby="resultados-titulo">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <header class="mx-auto max-w-2xl text-center" data-aos="fade-up">
@@ -324,35 +437,22 @@
             @include('partials.gallery-lightbox-modal')
         </section>
 
-        {{-- Área de atendimento --}}
-        <section id="atendimento-regiao" class="md-section" aria-labelledby="atendimento-regiao-titulo">
-            <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:max-w-4xl">
-                <header class="text-center" data-aos="fade-up">
-                    <h2 id="atendimento-regiao-titulo" class="md-heading">Atendimento no Novo Mundo e região</h2>
-                </header>
-                <p class="mt-6 text-base leading-relaxed text-md-text-secondary sm:text-lg" data-aos="fade-up"
-                    data-aos-delay="60">
-                    A Murilo Detail realiza serviços de estética automotiva no Novo Mundo, em Curitiba, atendendo também
-                    clientes de bairros próximos mediante agendamento. O serviço é realizado com atenção aos detalhes,
-                    produtos adequados para cada superfície e avaliação prévia das necessidades do veículo.
-                </p>
-                <p class="mt-4 text-base leading-relaxed text-md-text-secondary" data-aos="fade-up" data-aos-delay="90">
-                    Também pode haver atendimento com deslocamento ou busca e entrega do veículo, conforme disponibilidade
-                    e localização. Combine os detalhes pelo WhatsApp.
-                </p>
-                <p class="mt-6 text-center" data-aos="fade-up" data-aos-delay="120">
-                    <a href="{{ route('servicos.show', 'lavagem-detalhada-curitiba') }}"
-                        class="text-sm font-semibold text-md-gold-dark hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
-                        Conheça nossa lavagem detalhada em Curitiba
-                    </a>
-                    <span class="mx-2 text-md-border" aria-hidden="true">·</span>
-                    <a href="{{ route('servicos.show', 'higienizacao-interna-curitiba') }}"
-                        class="text-sm font-semibold text-md-gold-dark hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
-                        Higienização interna automotiva
-                    </a>
-                </p>
-            </div>
-        </section>
+        {{-- Prova social logo após a galeria, ainda antes do preço --}}
+        @include('partials.google-reviews')
+
+        @include('partials.pricing.section', [
+            'waBase' => $waBase,
+            'showHeader' => true,
+            'headerAlign' => 'center',
+            'sectionId' => 'pacotes',
+            'linkVerTodos' => true,
+            'heading' => 'Conheça nossos planos',
+            'lead' => 'Três níveis de cuidado — do uso diário ao acabamento refinado. No meu espaço ou com busca e entrega, conforme a sua região.',
+        ])
+
+        @include('partials.quote-simulator')
+
+        @include('partials.maintenance-plans')
 
         {{-- Sobre: editorial --}}
         <section id="sobre" class="md-section-alt" aria-labelledby="sobre-titulo">
@@ -403,96 +503,15 @@
             </div>
         </section>
 
-        @include('partials.google-reviews')
-
-        {{-- Como funciona --}}
-        <section id="como-funciona" class="md-section"
-            aria-labelledby="como-funciona-titulo">
-            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-                <header class="mx-auto max-w-2xl text-center" data-aos="fade-up">
-                    <h2 id="como-funciona-titulo" class="md-heading">Como funciona o atendimento</h2>
-                    <p class="md-lead mt-4">
-                        Simples, rápido e direto
-                    </p>
-                </header>
-
-                @php
-                    $passosTimeline = [
-                        [
-                            'icone' => 'fa-brands fa-whatsapp',
-                            'titulo' => 'Contato',
-                            'texto' => 'Você chama no WhatsApp e escolhe o serviço',
-                        ],
-                        [
-                            'icone' => 'fa-solid fa-calendar-check',
-                            'titulo' => 'Agendamento',
-                            'texto' => 'Marcamos um horário que funcione para você',
-                        ],
-                        [
-                            'icone' => 'fa-solid fa-car',
-                            'titulo' => 'Atendimento',
-                            'texto' =>
-                                'Você pode levar o carro até meu espaço no bairro Novo Mundo ou, dependendo da localização, posso buscar e devolver o veículo para você.',
-                        ],
-                        [
-                            'icone' => 'fa-solid fa-circle-check',
-                            'titulo' => 'Finalização',
-                            'texto' =>
-                                'O carro é entregue limpo, protegido e pode ficar em local coberto',
-                        ],
-                    ];
-                @endphp
-
-                <div class="relative mx-auto mt-14 md:mt-16">
-                    <div class="pointer-events-none absolute left-6 right-6 top-[1.45rem] z-0 h-px bg-gradient-to-r from-transparent via-md-gold/70 to-transparent"
-                        aria-hidden="true"></div>
-
-                    <ol class="relative z-10 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-1 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] overscroll-x-contain [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar-thumb]:bg-transparent"
-                        role="list" aria-label="Passo a passo do atendimento">
-                        @foreach ($passosTimeline as $passo)
-                            <li class="snap-start" data-aos="fade-up" data-aos-delay="{{ min($loop->index * 80, 240) }}">
-                                <div class="w-[min(82vw,18rem)] sm:w-[18rem] md:w-[16rem] lg:w-[15.5rem]">
-                                    <div class="flex items-start gap-4">
-                                        <span
-                                            class="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-md-gold-border bg-md-surface text-base text-md-gold-dark shadow-[var(--shadow-soft)] ring-[3px] ring-md-bg-secondary transition duration-300 ease-out hover:border-md-gold hover:bg-md-gold-soft md:h-12 md:w-12 md:text-lg md:ring-4">
-                                            <i class="{{ $passo['icone'] }}" aria-hidden="true"></i>
-                                        </span>
-                                        <div class="min-w-0">
-                                            <h3 class="text-sm font-semibold tracking-wide text-md-text">
-                                                {{ $passo['titulo'] }}</h3>
-                                            <p class="mt-1.5 text-sm leading-relaxed text-md-text-secondary">
-                                                {{ $passo['texto'] }}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ol>
-                    <p class="mt-3 text-center text-xs text-md-text-muted">Arraste para o lado para ver o passo a passo.</p>
-                </div>
-
-                <p class="mx-auto mt-8 max-w-2xl px-1 text-center text-xs leading-relaxed text-md-text-muted sm:mt-10 sm:text-sm">
-                    Para algumas regiões, o serviço de busca e entrega é gratuito. Para locais mais distantes, é
-                    cobrado apenas o custo de deslocamento (ida e volta).
-                </p>
-
-                <p
-                    class="mx-auto mt-8 max-w-2xl rounded-r-xl border-l-2 border-md-gold bg-md-gold-soft/60 py-3 pl-4 pr-3 text-sm leading-relaxed text-md-text-secondary sm:mt-10 sm:pl-5 sm:text-base">
-                    Atendimento realizado em espaço próprio, com garagem coberta para maior segurança e qualidade no
-                    serviço.
-                </p>
-            </div>
-        </section>
-
         @include('partials.faq-section', [
             'faqs' => $homeFaqsForSchema,
             'title' => 'Perguntas frequentes',
             'lead' => 'Tire suas dúvidas antes de agendar',
             'sectionId' => 'faq',
-            'altBackground' => true,
+            'altBackground' => false,
         ])
 
-        <section id="agendar" class="md-section" aria-labelledby="agendar-titulo">
+        <section id="agendar" class="md-section-alt" aria-labelledby="agendar-titulo">
             <div class="mx-auto max-w-2xl px-4 text-center sm:px-6" data-aos="fade-up">
                 <h2 id="agendar-titulo" class="md-heading">Agende seu atendimento pelo WhatsApp</h2>
                 <p class="md-lead mt-4">

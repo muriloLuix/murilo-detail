@@ -4,9 +4,9 @@ return [
 
     'name' => env('APP_NAME', 'Murilo Detail'),
 
-    'phone_display' => '(41) 99540-2028',
-    'phone_international' => '+5541995402028',
-    'whatsapp_number' => '5541995402028',
+    'phone_display' => '(41) 98793-3560',
+    'phone_international' => '+5541987933560',
+    'whatsapp_number' => '5541987933560',
     'whatsapp_default_message' => 'Olá! Encontrei a Murilo Detail pelo Google e gostaria de mais informações.',
 
     'city' => 'Curitiba',

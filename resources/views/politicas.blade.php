@@ -3,21 +3,31 @@
 @section('title', 'Políticas de atendimento | Murilo Detail — Curitiba')
 @section('meta_description',
     'Políticas de atendimento da Murilo Detail em Curitiba: agendamento, orçamentos, nível de sujeira, cancelamento, planos e privacidade.')
-@section('canonical', route('politicas'))
+@section('canonical', absolute_url('/politicas-de-atendimento'))
 @section('og_type', 'article')
+
+@push('jsonld')
+    @include('partials.jsonld-page', [
+        'breadcrumbs' => [
+            ['label' => 'Início', 'url' => absolute_url('/')],
+            ['label' => 'Políticas de atendimento', 'url' => absolute_url('/politicas-de-atendimento')],
+        ],
+        'pageName' => 'Políticas de atendimento — Murilo Detail',
+        'pageDesc' => 'Agendamento, orçamentos, nível de sujeira, cancelamento, planos e privacidade no atendimento da Murilo Detail.',
+    ])
+@endpush
 
 @section('content')
     <article>
-        <section class="md-page-hero py-14 sm:py-16" aria-labelledby="politicas-titulo">
+        <section class="md-page-hero py-12 sm:py-16" aria-labelledby="politicas-titulo">
             <div class="md-page-hero-glow" aria-hidden="true"></div>
             <div class="relative mx-auto max-w-3xl px-4 sm:px-6">
-                <nav aria-label="Breadcrumb" class="text-sm text-md-text-muted">
-                    <ol class="flex flex-wrap items-center gap-2" role="list">
-                        <li><a href="{{ route('home') }}" class="font-medium text-md-gold-dark hover:underline">Início</a></li>
-                        <li aria-hidden="true">/</li>
-                        <li class="text-md-text">Políticas de atendimento</li>
-                    </ol>
-                </nav>
+                @include('partials.breadcrumb', [
+                    'items' => [
+                        ['label' => 'Início', 'url' => route('home')],
+                        ['label' => 'Políticas de atendimento', 'url' => route('politicas')],
+                    ],
+                ])
                 <h1 id="politicas-titulo"
                     class="mt-6 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl">
                     Políticas de atendimento da Murilo Detail

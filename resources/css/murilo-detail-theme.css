@@ -169,8 +169,15 @@
         @apply rounded-3xl border border-md-border bg-md-surface shadow-[var(--shadow-card)] transition duration-300 ease-out;
     }
 
+    /* Hover "zoom" — mesma linguagem visual dos cards de pacote (.pricing-plan) */
     .md-card-hover {
-        @apply hover:-translate-y-1 hover:border-md-gold/35 hover:shadow-[var(--shadow-card)];
+        @apply hover:-translate-y-1.5 hover:scale-[1.02] hover:border-md-gold/45 hover:shadow-[0_22px_50px_rgba(30,25,18,0.13)];
+    }
+
+    .md-card-hover:hover .md-icon-tile {
+        transform: scale(1.08);
+        background-color: var(--brand-gold);
+        color: #fff;
     }
 
     .md-divider {
@@ -213,6 +220,10 @@
 
     .md-icon-tile {
         @apply flex h-9 w-9 items-center justify-center rounded-xl bg-md-gold-soft text-md-gold-dark;
+        transition:
+            transform 300ms ease-out,
+            background-color 300ms ease-out,
+            color 300ms ease-out;
     }
 
     .md-stat-card {
@@ -243,7 +254,12 @@
 @media (prefers-reduced-motion: reduce) {
     .md-card-hover:hover,
     .md-btn-whatsapp:hover,
-    .pricing-plan:hover {
+    .pricing-plan:hover,
+    .md-card-hover:hover .md-icon-tile {
         transform: none;
+    }
+
+    .md-icon-tile {
+        transition: none;
     }
 }
