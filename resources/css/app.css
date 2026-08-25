@@ -222,3 +222,60 @@ html {
         transform: none !important;
     }
 }
+
+/* --------------------------------------------------------------------------
+   Menu mobile (hambúrguer) do header
+   Controlado por resources/js/mobile-menu.js via classe .is-open no <header
+   data-mobile-menu>. Mesma linguagem de movimento dos outros modais (galeria/
+   lightbox): fade + leve escala/translação, usando os mesmos tokens de duração.
+   -------------------------------------------------------------------------- */
+
+[data-mobile-menu-backdrop] {
+    opacity: 0;
+    transition: opacity var(--motion-surface-duration) var(--motion-surface-ease);
+}
+
+[data-mobile-menu-panel] {
+    opacity: 0;
+    transform: scale(0.97) translateY(-8px);
+    transition:
+        opacity var(--motion-surface-duration) var(--motion-surface-ease),
+        transform var(--motion-surface-duration) var(--motion-surface-ease);
+}
+
+[data-mobile-menu].is-open [data-mobile-menu-backdrop] {
+    opacity: 1;
+}
+
+[data-mobile-menu].is-open [data-mobile-menu-panel] {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* Hambúrguer -> X: barra 1 e 3 giram e se encontram no centro, barra 2 some. */
+[data-mobile-menu-toggle] [data-mobile-menu-bar] {
+    transition:
+        transform 300ms var(--motion-surface-ease),
+        opacity 300ms var(--motion-surface-ease);
+}
+
+[data-mobile-menu].is-open [data-mobile-menu-toggle] [data-mobile-menu-bar]:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+[data-mobile-menu].is-open [data-mobile-menu-toggle] [data-mobile-menu-bar]:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+[data-mobile-menu].is-open [data-mobile-menu-toggle] [data-mobile-menu-bar]:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-mobile-menu-backdrop],
+    [data-mobile-menu-panel],
+    [data-mobile-menu-toggle] [data-mobile-menu-bar] {
+        transition: none !important;
+    }
+}

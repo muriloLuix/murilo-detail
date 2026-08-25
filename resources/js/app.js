@@ -1,6 +1,7 @@
 import './bootstrap';
 import './counter';
 import './faq';
+import './mobile-menu';
 import './gallery-lightbox';
 import './gallery-projects';
 import { initPhoneMask } from './phone-mask';

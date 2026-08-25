@@ -48,7 +48,9 @@ utilitário em toda view.
 - Botões: `.md-btn-primary` (preto), `.md-btn-whatsapp` (verde, sempre com ícone `fa-brands
   fa-whatsapp` antes do texto — ver qualquer uso existente como modelo).
 - Formulário: `.md-input` (usado em todos os campos do simulador e do formulário de contato).
-- Navegação: `.md-nav-link` (sublinhado animado via `::after`), `.md-divider`.
+- Navegação: `.md-nav-link` (sublinhado animado via `::after`, para o menu horizontal desktop),
+  `.md-mobile-nav-link` (item de lista para dropdowns/menus mobile — alvo de toque maior, sem
+  sublinhado), `.md-divider`.
 - Fontes por elemento: títulos usam `font-[family-name:var(--font-display)]` (Bricolage Grotesque)
   inline no `class=`, texto usa a fonte padrão (`font-sans` = Montserrat, já é o default do `body`).
 
@@ -84,6 +86,15 @@ Todo elemento que precisa ser encontrado por JS usa um atributo `data-*` descrit
 nem `id` (exceto quando o elemento é singular por natureza, como `id="conteudo-principal"` para o
 skip link). Isso mantém CSS e JS desacoplados — pode reestilizar sem quebrar o JS. Siga esse padrão
 em qualquer componente novo.
+
+**Padrão de painel/modal com animação** (usado em 3 lugares hoje: `gallery-project-modal`,
+`gallery-lightbox-modal`, e o menu mobile do header — `resources/js/mobile-menu.js` é a versão mais
+simples/recente para copiar): classe `.is-open` num elemento raiz (`data-*` no container) liga a
+transição no CSS (`app.css`, bloco com `opacity`/`transform` + `var(--motion-surface-duration)` e
+`var(--motion-surface-ease)`); o JS alterna `hidden` (atributo + classe Tailwind) só **depois** da
+animação de fechar terminar (`setTimeout` do tamanho da duração), pra não cortar a transição. Todo
+painel assim também: trava scroll do body (`overflow-hidden`, checando se outro modal não está
+aberto antes de destravar), fecha com Escape e devolve o foco ao elemento que abriu.
 
 ## Armadilhas
 
