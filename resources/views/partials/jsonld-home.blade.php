@@ -49,6 +49,13 @@
             'Estética automotiva no Novo Mundo, Curitiba, com lavagem detalhada, higienização interna e proteção de pintura.',
         'telephone' => business('phone_international'),
         'priceRange' => business('price_range'),
+        'contactPoint' => array_filter_null([
+            '@type' => 'ContactPoint',
+            'telephone' => business('phone_international'),
+            'contactType' => 'customer service',
+            'url' => wa_url(),
+            'availableLanguage' => 'pt-BR',
+        ]),
         'areaServed' => [
             [
                 '@type' => 'City',

@@ -28,7 +28,7 @@ function initAos() {
     window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 
   aos.init({
-    duration: 650,
+    duration: 400,
     easing: 'ease-out',
     once: true,
     mirror: false,

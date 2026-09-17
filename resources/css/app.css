@@ -7,12 +7,12 @@
 @source '../**/*.js';
 
 @theme {
-    /* Base (texto): Montserrat */
-    --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    /* Base (texto): Inter */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 
-    /* Headings: Bricolage Grotesque (usar via font-[family-name:var(--font-display)]) */
-    --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    /* Headings: Archivo (usar via font-[family-name:var(--font-display)]) */
+    --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Sobre: float + shape-outside — texto contorna a foto (≥ md); mobile sem float */

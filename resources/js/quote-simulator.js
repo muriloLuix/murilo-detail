@@ -213,6 +213,7 @@ function renderSummary(root, data) {
   waBtn.href = `https://wa.me/${number}?text=${encodeURIComponent(msg)}`;
   waBtn.classList.remove('pointer-events-none', 'opacity-50');
   waBtn.removeAttribute('aria-disabled');
+  waBtn.removeAttribute('tabindex');
 }
 
 function escapeHtml(str) {

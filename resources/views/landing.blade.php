@@ -82,103 +82,52 @@
         @php
             $waBase = wa_base();
             $waHero = business('whatsapp_default_message');
-            $heroImg = asset('images/hero/heroSection.png');
+            $heroImg = asset('images/hero/heroSection.webp');
         @endphp
 
         <section id="inicio" class="md-page-hero">
-            <div class="md-page-hero-glow" aria-hidden="true"></div>
-
             <div class="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:flex lg:min-h-[min(78vh,52rem)] lg:items-center lg:py-16">
                 <div class="grid w-full gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
                     <div class="lg:col-span-6">
                         <div class="max-w-[620px]">
-                            <p data-aos="fade-up" class="md-badge">
-                                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-md-gold"></span>
-                                Murilo Detail · Novo Mundo, Curitiba
-                            </p>
-
-                            <h1 data-aos="fade-up" data-aos-delay="90"
-                                class="mt-6 font-[family-name:var(--font-display)] text-[clamp(2.5rem,5vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.045em] text-md-text">
-                                Estética Automotiva no <span class="text-md-gold-dark">Novo Mundo</span>, Curitiba
+                            <h1 data-aos="fade-up"
+                                class="font-[family-name:var(--font-display)] text-[clamp(2.5rem,5vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.045em] text-md-text">
+                                Estética Automotiva no <span class="text-md-cyan">Novo Mundo</span>, Curitiba
                             </h1>
 
-                            <p data-aos="fade-up" data-aos-delay="180"
+                            <p data-aos="fade-up" data-aos-delay="90"
                                 class="mt-5 max-w-[590px] text-[1.05rem] leading-[1.75] text-md-text-secondary">
                                 A Murilo Detail oferece serviços de estética automotiva no bairro Novo Mundo, em Curitiba,
                                 com lavagem detalhada, higienização interna, proteção de pintura e cuidados personalizados
                                 para cada veículo.
                             </p>
 
-                            <div id="contato" class="scroll-mt-28 mt-9" data-aos="fade-up" data-aos-delay="270">
-                                <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
-                                    <a href="{{ $waBase }}{{ rawurlencode($waHero) }}"
-                                        target="_blank" rel="noopener noreferrer"
-                                        class="md-btn-whatsapp min-h-[3.25rem] w-full rounded-2xl px-8 py-4 text-base sm:w-auto sm:min-w-[18rem]"
-                                        aria-label="Agendar atendimento pelo WhatsApp">
-                                        <i class="fa-brands fa-whatsapp text-xl text-white" aria-hidden="true"></i>
-                                        Agendar no WhatsApp
-                                        <span aria-hidden="true">→</span>
-                                    </a>
+                            <div class="mt-9" data-aos="fade-up" data-aos-delay="180">
+                                <a href="{{ $waBase }}{{ rawurlencode($waHero) }}"
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="md-btn-whatsapp min-h-[3.25rem] w-full rounded-lg px-8 py-4 text-base sm:w-auto sm:min-w-[18rem]">
+                                    <i class="fa-brands fa-whatsapp text-xl text-md-whatsapp" aria-hidden="true"></i>
+                                    Agendar no WhatsApp
+                                </a>
 
-                                    <div class="grid gap-1">
-                                        <p class="text-sm font-semibold text-md-text-muted">Resposta rápida · Sem compromisso</p>
-                                        <p class="text-sm text-md-text-muted">Atendimento mediante agendamento</p>
-                                    </div>
-                                </div>
-
-                                <dl class="mt-8 grid gap-3 border-t border-md-border-light pt-6 sm:grid-cols-3 sm:gap-4">
-                                    <div class="md-stat-card flex items-start gap-3">
-                                        <span class="md-icon-tile mt-0.5 shrink-0" aria-hidden="true">
-                                            <i class="fa-solid fa-car text-sm"></i>
-                                        </span>
-                                        <div>
-                                            <dt class="text-xs font-semibold uppercase tracking-wide text-md-text-muted">Volume</dt>
-                                            <dd class="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold tabular-nums text-md-text">
-                                                <span data-counter="14">0</span><span class="text-md-gold-dark" aria-hidden="true">+</span>
-                                            </dd>
-                                            <p class="mt-0.5 text-sm text-[#666159]">Carros lavados</p>
-                                        </div>
-                                    </div>
-                                    <div class="md-stat-card flex items-start gap-3">
-                                        <span class="md-icon-tile mt-0.5 shrink-0" aria-hidden="true">
-                                            <i class="fa-solid fa-location-dot text-sm"></i>
-                                        </span>
-                                        <div>
-                                            <dt class="text-xs font-semibold uppercase tracking-wide text-md-text-muted">Região</dt>
-                                            <dd class="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold tabular-nums text-md-text">
-                                                <span data-counter="20">0</span><span class="text-md-gold-dark" aria-hidden="true">+</span>
-                                            </dd>
-                                            <p class="mt-0.5 text-sm text-[#666159]">Clientes atendidos</p>
-                                        </div>
-                                    </div>
-                                    <div class="md-stat-card flex items-start gap-3">
-                                        <span class="md-icon-tile mt-0.5 shrink-0" aria-hidden="true">
-                                            <i class="fa-solid fa-circle-check text-sm"></i>
-                                        </span>
-                                        <div>
-                                            <dt class="text-xs font-semibold uppercase tracking-wide text-md-text-muted">Confiança</dt>
-                                            <dd class="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold tabular-nums text-md-text">
-                                                <span data-counter="100">0</span><span class="text-md-gold-dark" aria-hidden="true">%</span>
-                                            </dd>
-                                            <p class="mt-0.5 text-sm text-[#666159]">Atendimento direto</p>
-                                        </div>
-                                    </div>
-                                </dl>
+                                <p class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm font-medium text-md-text-secondary">
+                                    <span>5+ anos de experiência</span>
+                                    <span class="text-md-border" aria-hidden="true">·</span>
+                                    <span>Garagem coberta</span>
+                                    <span class="text-md-border" aria-hidden="true">·</span>
+                                    <span>Busca e entrega</span>
+                                </p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-6" data-aos="zoom-in" data-aos-delay="120" data-aos-duration="750">
-                        <div class="relative">
-                            <div class="pointer-events-none absolute -inset-4 rounded-[2rem] bg-[radial-gradient(600px_380px_at_40%_30%,rgba(238,225,197,0.7),transparent_65%)] blur-2xl"
-                                aria-hidden="true"></div>
-                            <figure class="md-hero-media relative">
-                                <img src="{{ $heroImg }}" width="1600" height="1100"
-                                    alt="Estética automotiva no Novo Mundo, Curitiba — carro com brilho após lavagem detalhada pela Murilo Detail"
-                                    fetchpriority="high" decoding="async"
-                                    class="relative z-0 h-[min(52vh,32rem)] w-full object-cover object-center motion-safe:transition motion-safe:duration-700 motion-safe:ease-out hover:scale-[1.02]" />
-                            </figure>
-                        </div>
+                    <div class="lg:col-span-6" data-aos="zoom-in" data-aos-delay="90" data-aos-duration="500">
+                        <figure class="md-hero-media relative">
+                            <img src="{{ $heroImg }}" width="1600" height="1100"
+                                alt="Estética automotiva no Novo Mundo, Curitiba — carro com brilho após lavagem detalhada pela Murilo Detail"
+                                fetchpriority="high" decoding="async"
+                                class="relative z-0 h-[min(52vh,32rem)] w-full object-cover object-center" />
+                        </figure>
                     </div>
                 </div>
             </div>
@@ -186,84 +135,17 @@
 
         @include('partials.service-links')
 
-        {{-- COMO FUNCIONA — explica a mecânica (e onde o serviço acontece) ANTES de falar de preço.
-             Absorve a antiga seção "Atendimento no Novo Mundo e região", que repetia esta informação. --}}
+        {{-- COMO FUNCIONA — as duas opções de atendimento lado a lado, direto ao ponto. --}}
         <section id="como-funciona" class="md-section-alt" aria-labelledby="como-funciona-titulo">
-            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
                 <header class="mx-auto max-w-2xl text-center" data-aos="fade-up">
-                    <p class="md-label">Passo a passo</p>
-                    <h2 id="como-funciona-titulo" class="md-heading mt-3">Como funciona o atendimento</h2>
+                    <h2 id="como-funciona-titulo" class="md-heading">Como funciona o atendimento</h2>
                     <p class="md-lead mt-4">
-                        Do primeiro contato até a entrega do carro
+                        Chama no WhatsApp, marcamos um horário e você escolhe onde prefere ser atendido.
                     </p>
                 </header>
 
-                @php
-                    $passosTimeline = [
-                        [
-                            'icone' => 'fa-brands fa-whatsapp',
-                            'titulo' => 'Contato',
-                            'texto' => 'Você chama no WhatsApp e escolhe o serviço',
-                        ],
-                        [
-                            'icone' => 'fa-solid fa-calendar-check',
-                            'titulo' => 'Agendamento',
-                            'texto' => 'Marcamos um horário que funcione para você',
-                        ],
-                        [
-                            'icone' => 'fa-solid fa-car',
-                            'titulo' => 'Atendimento',
-                            'texto' =>
-                                'Você leva o carro até meu espaço no Novo Mundo ou, dependendo da localização, eu busco e devolvo o veículo.',
-                        ],
-                        [
-                            'icone' => 'fa-solid fa-circle-check',
-                            'titulo' => 'Finalização',
-                            'texto' =>
-                                'O carro é entregue limpo, protegido e pode ficar em local coberto',
-                        ],
-                    ];
-                @endphp
-
-                <div class="relative mx-auto mt-14 md:mt-16">
-                    {{--
-                        A <ol> abaixo usa overflow-x-auto (scroll horizontal). Por especificação CSS,
-                        quando overflow-x != visible e overflow-y não é definido, overflow-y é
-                        computado como "auto" também — ou seja, a lista vira uma caixa que recorta
-                        verticalmente. Os círculos numerados usam `ring-*` (box-shadow), que sangra
-                        para fora da caixa do elemento; sem padding-top na <ol>, esse anel ficava
-                        cortado na borda superior. O pt-2 abaixo dá esse respiro; a linha decorativa
-                        precisa acompanhar o deslocamento para continuar centralizada nos círculos.
-                    --}}
-                    <div class="pointer-events-none absolute left-6 right-6 top-[1.95rem] z-0 h-px bg-gradient-to-r from-transparent via-md-gold/70 to-transparent"
-                        aria-hidden="true"></div>
-
-                    <ol class="relative z-10 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-1 pb-4 pt-2 [-ms-overflow-style:none] [scrollbar-width:none] overscroll-x-contain [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:h-0 [&::-webkit-scrollbar-thumb]:bg-transparent"
-                        role="list" aria-label="Passo a passo do atendimento">
-                        @foreach ($passosTimeline as $passo)
-                            <li class="snap-start" data-aos="fade-up" data-aos-delay="{{ min($loop->index * 80, 240) }}">
-                                <div class="w-[min(82vw,18rem)] sm:w-[18rem] md:w-[16rem] lg:w-[15.5rem]">
-                                    <div class="flex items-start gap-4">
-                                        <span
-                                            class="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-md-gold-border bg-md-surface text-base text-md-gold-dark shadow-[var(--shadow-soft)] ring-[3px] ring-md-bg-soft transition duration-300 ease-out hover:border-md-gold hover:bg-md-gold-soft md:h-12 md:w-12 md:text-lg md:ring-4">
-                                            <i class="{{ $passo['icone'] }}" aria-hidden="true"></i>
-                                        </span>
-                                        <div class="min-w-0">
-                                            <h3 class="text-sm font-semibold tracking-wide text-md-text">
-                                                {{ $passo['titulo'] }}</h3>
-                                            <p class="mt-1.5 text-sm leading-relaxed text-md-text-secondary">
-                                                {{ $passo['texto'] }}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ol>
-                    <p class="mt-3 text-center text-xs text-md-text-muted">Arraste para o lado para ver o passo a passo.</p>
-                </div>
-
-                {{-- Onde o serviço acontece: as DUAS opções lado a lado, sem dar a entender que é só delivery --}}
-                <div class="mt-14 grid gap-5 sm:grid-cols-2 sm:gap-6" data-aos="fade-up">
+                <div class="mt-12 grid gap-5 sm:grid-cols-2 sm:gap-6" data-aos="fade-up">
                     <div class="md-card md-card-hover flex h-full flex-col p-6">
                         <span class="md-icon-tile h-11 w-11" aria-hidden="true">
                             <i class="fa-solid fa-warehouse"></i>
@@ -293,22 +175,9 @@
                     </div>
                 </div>
 
-                <p class="mx-auto mt-10 max-w-3xl text-center text-sm leading-relaxed text-md-text-secondary"
+                <p class="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-md-text-secondary"
                     data-aos="fade-up">
-                    A Murilo Detail atende também clientes de bairros próximos mediante agendamento, com avaliação prévia
-                    das necessidades do veículo e produtos adequados para cada superfície.
-                </p>
-
-                <p class="mt-6 text-center" data-aos="fade-up">
-                    <a href="{{ route('servicos.show', 'lavagem-detalhada-curitiba') }}"
-                        class="text-sm font-semibold text-md-gold-dark hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
-                        Conheça nossa lavagem detalhada em Curitiba
-                    </a>
-                    <span class="mx-2 text-md-border" aria-hidden="true">·</span>
-                    <a href="{{ route('servicos.show', 'higienizacao-interna-curitiba') }}"
-                        class="text-sm font-semibold text-md-gold-dark hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
-                        Higienização interna automotiva
-                    </a>
+                    Atendo também bairros próximos mediante agendamento, com avaliação prévia do veículo.
                 </p>
             </div>
         </section>
@@ -329,32 +198,32 @@
                         [
                             'id' => 'chevette',
                             'nome' => 'Chevette',
-                            'cover' => asset('images/resultados/chevette/frenteChevette.jpeg'),
+                            'cover' => asset('images/resultados/chevette/frenteChevette.webp'),
                             'coverAlt' => 'Chevette após lavagem detalhada e restauração pela Murilo Detail em Curitiba',
                             'itens' => [
                                 [
                                     'combined' => true,
-                                    'image' => asset('images/resultados/chevette/antesDepoisBancoChevette.png'),
+                                    'image' => asset('images/resultados/chevette/antesDepoisBancoChevette.webp'),
                                     'title' => 'Restauração de bancos',
                                 ],
                                 [
                                     'combined' => true,
-                                    'image' => asset('images/resultados/chevette/antesDepoisBancoForaChevette.png'),
+                                    'image' => asset('images/resultados/chevette/antesDepoisBancoForaChevette.webp'),
                                     'title' => 'Restauração de banco',
                                 ],
                                 [
                                     'combined' => true,
-                                    'image' => asset('images/resultados/chevette/antesDepoisMotorChevette.png'),
+                                    'image' => asset('images/resultados/chevette/antesDepoisMotorChevette.webp'),
                                     'title' => 'Limpeza do motor',
                                 ],
                                 [
                                     'combined' => true,
-                                    'image' => asset('images/resultados/chevette/antesDepoisCintoSegurancaChevette.png'),
+                                    'image' => asset('images/resultados/chevette/antesDepoisCintoSegurancaChevette.webp'),
                                     'title' => 'Cinto de segurança',
                                 ],
                                 [
                                     'combined' => true,
-                                    'image' => asset('images/resultados/chevette/antesDepoisRetiradaFerrugemCinto.png'),
+                                    'image' => asset('images/resultados/chevette/antesDepoisRetiradaFerrugemCinto.webp'),
                                     'title' => 'Retirada de ferrugem no cinto',
                                 ],
                             ],
@@ -362,27 +231,27 @@
                         [
                             'id' => 'renegade',
                             'nome' => 'Renegade',
-                            'cover' => asset('images/resultados/renegade/frenteRenegade.png'),
+                            'cover' => asset('images/resultados/renegade/frenteRenegade.webp'),
                             'coverAlt' => 'Higienização interna e externa em Jeep Renegade no Novo Mundo, Curitiba',
                             'itens' => [
                                 [
                                     'combined' => true,
-                                    'image' => asset('images/resultados/renegade/bancoAntesDepoisRenegade.png'),
+                                    'image' => asset('images/resultados/renegade/bancoAntesDepoisRenegade.webp'),
                                     'title' => 'Limpeza de bancos',
                                 ],
                                 [
                                     'combined' => true,
-                                    'image' => asset('images/resultados/renegade/bancoAtrasAntesDepoisRenegade.png'),
+                                    'image' => asset('images/resultados/renegade/bancoAtrasAntesDepoisRenegade.webp'),
                                     'title' => 'Limpeza de bancos traseiros',
                                 ],
                                 [
                                     'combined' => true,
-                                    'image' => asset('images/resultados/renegade/portaRenegadeAntesDepois.png'),
+                                    'image' => asset('images/resultados/renegade/portaRenegadeAntesDepois.webp'),
                                     'title' => 'Limpeza das portas',
                                 ],
                                 [
                                     'combined' => true,
-                                    'image' => asset('images/resultados/renegade/bancoRenegade.png'),
+                                    'image' => asset('images/resultados/renegade/bancoRenegade.webp'),
                                     'title' => 'Acabamento dos bancos',
                                 ],
                             ],
@@ -390,35 +259,35 @@
                         [
                             'id' => 'onix',
                             'nome' => 'Onix',
-                            'cover' => asset('images/resultados/onix/frenteOnix.jpg'),
+                            'cover' => asset('images/resultados/onix/frenteOnix.webp'),
                             'coverAlt' => 'Chevrolet Onix após lavagem detalhada e aplicação de proteção pela Murilo Detail',
                             'itens' => [
                                 [
                                     'combined' => true,
-                                    'image' => asset('images/resultados/onix/traseiraOnix.png'),
+                                    'image' => asset('images/resultados/onix/traseiraOnix.webp'),
                                     'title' => 'Vista traseira',
                                 ],
                                 [
                                     'combined' => true,
-                                    'image' => asset('images/resultados/onix/jogandoEspumaOnix.jpg'),
+                                    'image' => asset('images/resultados/onix/jogandoEspumaOnix.webp'),
                                     'title' => 'Aplicação de espuma',
                                 ],
                                 [
                                     'combined' => true,
-                                    'image' => asset('images/resultados/onix/limpandoVidroOnix.jpg'),
+                                    'image' => asset('images/resultados/onix/limpandoVidroOnix.webp'),
                                     'title' => 'Limpeza de vidros',
                                 ],
                                 [
                                     'type' => 'video',
                                     'video' => asset('images/resultados/onix/mostrandoHidrorepelenciaComAgua.mp4'),
-                                    'poster' => asset('images/resultados/onix/frenteOnix.jpg'),
-                                    'title' => 'Demonstração de hidrorepelência',
+                                    'poster' => asset('images/resultados/onix/frenteOnix.webp'),
+                                    'title' => 'Demonstração de hidrorrepelência',
                                 ],
                                 [
                                     'type' => 'video',
                                     'video' => asset('images/resultados/onix/jogandoAguaComRepenciaEPapelLimpo.mp4'),
-                                    'poster' => asset('images/resultados/onix/traseiraOnix.png'),
-                                    'title' => 'Hidrorepelência com água e papel',
+                                    'poster' => asset('images/resultados/onix/traseiraOnix.webp'),
+                                    'title' => 'Hidrorrepelência com água e papel',
                                 ],
                             ],
                         ],
@@ -450,10 +319,6 @@
             'lead' => 'Três níveis de cuidado — do uso diário ao acabamento refinado. No meu espaço ou com busca e entrega, conforme a sua região.',
         ])
 
-        @include('partials.quote-simulator')
-
-        @include('partials.maintenance-plans')
-
         {{-- Sobre: editorial --}}
         <section id="sobre" class="md-section-alt" aria-labelledby="sobre-titulo">
             <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -463,11 +328,11 @@
                     <figure
                         class="sobre-editorial-float mx-auto mb-6 w-full max-w-[280px] md:mx-0 md:mb-4 md:max-w-none"
                         data-aos="zoom-in" data-aos-duration="750">
-                        <img src="{{ asset('images/sobre/muriloLavandoCarro.png') }}"
+                        <img src="{{ asset('images/sobre/muriloLavandoCarro.webp') }}"
                             alt="Murilo realizando lavagem detalhada na Murilo Detail, Novo Mundo, Curitiba"
                             width="600" height="750" loading="lazy"
                             decoding="async"
-                            class="aspect-[4/5] w-full rounded-2xl object-cover shadow-[var(--shadow-card)] ring-1 ring-md-border" />
+                            class="aspect-[4/5] w-full rounded-lg object-cover shadow-[var(--shadow-card)] ring-1 ring-md-border" />
                     </figure>
 
                     <p data-aos="fade-up">
@@ -515,15 +380,13 @@
             <div class="mx-auto max-w-2xl px-4 text-center sm:px-6" data-aos="fade-up">
                 <h2 id="agendar-titulo" class="md-heading">Agende seu atendimento pelo WhatsApp</h2>
                 <p class="md-lead mt-4">
-                    Informe o bairro, o modelo do carro e o serviço desejado. Retorno direto, sem formulários longos.
+                    Me diga o bairro, o modelo do carro e o serviço que precisa — eu respondo direto por lá.
                 </p>
                 <div class="mt-8 flex justify-center">
                     <a href="{{ $waBase }}{{ rawurlencode($waHero) }}" target="_blank" rel="noopener noreferrer"
-                        class="md-btn-whatsapp min-h-[3.25rem] rounded-2xl px-8 py-4 text-base"
-                        aria-label="Agendar atendimento pelo WhatsApp">
-                        <i class="fa-brands fa-whatsapp text-xl text-white" aria-hidden="true"></i>
+                        class="md-btn-whatsapp min-h-[3.25rem] rounded-lg px-8 py-4 text-base">
+                        <i class="fa-brands fa-whatsapp text-xl text-md-whatsapp" aria-hidden="true"></i>
                         Agendar no WhatsApp
-                        <span aria-hidden="true">→</span>
                     </a>
                 </div>
             </div>

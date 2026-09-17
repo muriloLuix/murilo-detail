@@ -5,6 +5,9 @@
     'Políticas de atendimento da Murilo Detail em Curitiba: agendamento, orçamentos, nível de sujeira, cancelamento, planos e privacidade.')
 @section('canonical', absolute_url('/politicas-de-atendimento'))
 @section('og_type', 'article')
+@section('og_title', 'Políticas de atendimento | Murilo Detail — Curitiba')
+@section('og_description',
+    'Políticas de atendimento da Murilo Detail em Curitiba: agendamento, orçamentos, nível de sujeira, cancelamento, planos e privacidade.')
 
 @push('jsonld')
     @include('partials.jsonld-page', [
@@ -20,7 +23,6 @@
 @section('content')
     <article>
         <section class="md-page-hero py-12 sm:py-16" aria-labelledby="politicas-titulo">
-            <div class="md-page-hero-glow" aria-hidden="true"></div>
             <div class="relative mx-auto max-w-3xl px-4 sm:px-6">
                 @include('partials.breadcrumb', [
                     'items' => [
@@ -43,21 +45,20 @@
         <section class="md-section">
             <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:max-w-4xl">
                 <nav class="md-card mb-10 p-5 sm:p-6" aria-label="Sumário">
-                    <p class="md-label">Nesta página</p>
-                    <ol class="mt-4 columns-1 gap-x-8 space-y-2 text-sm sm:columns-2" role="list">
-                        <li><a class="text-md-gold-dark hover:underline" href="#agendamento">1. Agendamento</a></li>
-                        <li><a class="text-md-gold-dark hover:underline" href="#orcamentos">2. Orçamentos e avaliações</a></li>
-                        <li><a class="text-md-gold-dark hover:underline" href="#sujeira">3. Nível de sujeira</a></li>
-                        <li><a class="text-md-gold-dark hover:underline" href="#manchas">4. Manchas, odores e danos</a></li>
-                        <li><a class="text-md-gold-dark hover:underline" href="#objetos">5. Objetos pessoais</a></li>
-                        <li><a class="text-md-gold-dark hover:underline" href="#bancos">6. Bancos, carpete e teto</a></li>
-                        <li><a class="text-md-gold-dark hover:underline" href="#motor">7. Motor e componentes elétricos</a></li>
-                        <li><a class="text-md-gold-dark hover:underline" href="#clima">8. Condições climáticas</a></li>
-                        <li><a class="text-md-gold-dark hover:underline" href="#cancelamento">9. Cancelamento e reagendamento</a></li>
-                        <li><a class="text-md-gold-dark hover:underline" href="#planos-manutencao">10. Planos de manutenção</a></li>
-                        <li><a class="text-md-gold-dark hover:underline" href="#imagens">11. Registro de imagens</a></li>
-                        <li><a class="text-md-gold-dark hover:underline" href="#privacidade">12. Privacidade</a></li>
-                        <li><a class="text-md-gold-dark hover:underline" href="#atualizacao">13. Atualização das políticas</a></li>
+                    <ol class="columns-1 gap-x-8 space-y-2 text-sm sm:columns-2" role="list">
+                        <li><a class="text-md-cyan-dark hover:underline" href="#agendamento">1. Agendamento</a></li>
+                        <li><a class="text-md-cyan-dark hover:underline" href="#orcamentos">2. Orçamentos e avaliações</a></li>
+                        <li><a class="text-md-cyan-dark hover:underline" href="#sujeira">3. Nível de sujeira</a></li>
+                        <li><a class="text-md-cyan-dark hover:underline" href="#manchas">4. Manchas, odores e danos</a></li>
+                        <li><a class="text-md-cyan-dark hover:underline" href="#objetos">5. Objetos pessoais</a></li>
+                        <li><a class="text-md-cyan-dark hover:underline" href="#bancos">6. Bancos, carpete e teto</a></li>
+                        <li><a class="text-md-cyan-dark hover:underline" href="#motor">7. Motor e componentes elétricos</a></li>
+                        <li><a class="text-md-cyan-dark hover:underline" href="#clima">8. Condições climáticas</a></li>
+                        <li><a class="text-md-cyan-dark hover:underline" href="#cancelamento">9. Cancelamento e reagendamento</a></li>
+                        <li><a class="text-md-cyan-dark hover:underline" href="#planos-manutencao">10. Planos de manutenção</a></li>
+                        <li><a class="text-md-cyan-dark hover:underline" href="#imagens">11. Registro de imagens</a></li>
+                        <li><a class="text-md-cyan-dark hover:underline" href="#privacidade">12. Privacidade</a></li>
+                        <li><a class="text-md-cyan-dark hover:underline" href="#atualizacao">13. Atualização das políticas</a></li>
                     </ol>
                 </nav>
 
@@ -198,12 +199,12 @@
 
                 <div class="mt-12 border-t border-md-border-light pt-10 text-center">
                     <a href="{{ route('home') }}"
-                        class="inline-flex text-sm font-semibold text-md-gold-dark hover:underline">← Voltar ao início</a>
+                        class="inline-flex text-sm font-semibold text-md-cyan-dark hover:underline">← Voltar ao início</a>
                     <div class="mt-6">
                         <a href="{{ wa_url('Olá! Li as políticas de atendimento e gostaria de tirar uma dúvida / agendar.') }}"
                             target="_blank" rel="noopener noreferrer"
-                            class="md-btn-whatsapp inline-flex rounded-2xl px-8 py-3.5 text-base">
-                            <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+                            class="md-btn-whatsapp inline-flex rounded-lg px-8 py-3.5 text-base">
+                            <i class="fa-brands fa-whatsapp text-xl text-md-whatsapp" aria-hidden="true"></i>
                             Falar no WhatsApp
                         </a>
                     </div>

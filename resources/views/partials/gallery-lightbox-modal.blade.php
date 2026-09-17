@@ -5,7 +5,7 @@
     <div data-gallery-lightbox-backdrop class="absolute inset-0 bg-md-black/90 backdrop-blur-sm" aria-hidden="true"></div>
 
     <button type="button" data-gallery-lightbox-close
-        class="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-xl font-light text-white shadow-lg backdrop-blur transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-md-gold focus-visible:ring-offset-2 focus-visible:ring-offset-md-black"
+        class="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-xl font-light text-white shadow-lg backdrop-blur transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-md-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-md-black"
         aria-label="Fechar visualização">
         <span aria-hidden="true">&times;</span>
     </button>

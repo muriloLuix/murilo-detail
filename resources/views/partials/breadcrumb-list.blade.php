@@ -7,7 +7,7 @@
             @endif
             @if (! empty($item['url']) && ! $loop->last)
                 <a href="{{ $item['url'] }}"
-                    class="transition-colors hover:text-md-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
+                    class="transition-colors hover:text-md-cyan-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-cyan/50">
                     {{ $item['label'] }}
                 </a>
             @else

@@ -6,7 +6,7 @@
 ])
 <button type="button" data-gallery-lightbox-trigger data-gallery-src="{{ $src }}"
     data-gallery-alt="{{ $alt }}" @if ($caption) data-gallery-caption="{{ $caption }}" @endif
-    class="group/lightbox relative block w-full cursor-zoom-in text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-md-gold focus-visible:ring-offset-2 focus-visible:ring-offset-md-bg"
+    class="group/lightbox relative block w-full cursor-zoom-in text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-md-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-md-bg"
     aria-label="Ampliar: {{ $alt }}">
     <img src="{{ $src }}" alt="{{ $alt }}" width="1200" height="800" loading="lazy" decoding="async"
         class="{{ $imgClass }}" />

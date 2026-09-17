@@ -29,7 +29,7 @@ return [
         'twitter_description' => 'Estética automotiva no Novo Mundo, Curitiba.',
         'robots' => 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1',
         'author' => 'Murilo Detail',
-        'theme_color' => '#f7f5f0',
+        'theme_color' => '#f4f5f6',
     ],
 
     'price_range' => 'R$ 100 a R$ 350',
@@ -46,8 +46,8 @@ return [
     |--------------------------------------------------------------------------
     */
     'site_url' => rtrim((string) env('APP_URL', 'http://localhost'), '/'),
-    'logo_path' => 'murilo-detail-logo-header.png',
-    'og_image_path' => 'images/hero/heroSection.png',
+    'logo_path' => 'murilo-detail-logo-header.webp',
+    'og_image_path' => 'images/hero/heroSection.webp',
 
     /*
     |--------------------------------------------------------------------------

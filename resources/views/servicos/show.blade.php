@@ -19,7 +19,6 @@
     <article>
         {{-- HERO — mesmo padrão das demais páginas internas: breadcrumb dentro do hero --}}
         <section class="md-page-hero py-12 sm:py-16" aria-labelledby="servico-titulo">
-            <div class="md-page-hero-glow" aria-hidden="true"></div>
             <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 @include('partials.breadcrumb', [
                     'items' => [
@@ -31,12 +30,8 @@
 
                 <div class="mt-8 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
                     <div class="lg:col-span-6" data-aos="fade-up">
-                        <p class="md-badge">
-                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-md-gold"></span>
-                            {{ business('name') }} · {{ business('neighborhood') }}, {{ business('city') }}
-                        </p>
                         <h1 id="servico-titulo"
-                            class="mt-6 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl lg:text-[2.5rem] lg:leading-tight">
+                            class="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl lg:text-[2.5rem] lg:leading-tight">
                             {{ $service['h1'] }}
                         </h1>
                         <p class="mt-5 text-base leading-relaxed text-md-text-secondary sm:text-lg">
@@ -48,14 +43,13 @@
                                 'label' => 'Agendar atendimento pelo WhatsApp',
                             ])
                             <a href="{{ route('servicos') }}#pacotes"
-                                class="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-md-gold-dark transition hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
+                                class="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-md-cyan-dark transition hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-cyan/50">
                                 Ver planos e pacotes
-                                <span aria-hidden="true" class="ml-1">→</span>
                             </a>
                         </div>
                     </div>
                     <div class="lg:col-span-6" data-aos="zoom-in" data-aos-delay="80">
-                        <figure class="md-hero-media overflow-hidden rounded-2xl">
+                        <figure class="md-hero-media overflow-hidden rounded-lg">
                             <img src="{{ asset($service['image']) }}" width="960" height="640"
                                 alt="{{ $service['image_alt'] }}"
                                 class="aspect-[3/2] w-full object-cover" decoding="async" />
@@ -69,8 +63,7 @@
         <section class="md-section-alt" aria-labelledby="beneficios-titulo">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <header class="mx-auto max-w-2xl text-center" data-aos="fade-up">
-                    <p class="md-label">O que você ganha</p>
-                    <h2 id="beneficios-titulo" class="md-heading mt-3">Principais benefícios</h2>
+                    <h2 id="beneficios-titulo" class="md-heading">Principais benefícios</h2>
                 </header>
 
                 <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:gap-6" role="list">
@@ -93,8 +86,7 @@
                 <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
                     <div class="lg:col-span-7">
                         <header data-aos="fade-up">
-                            <p class="md-label">Passo a passo</p>
-                            <h2 id="como-titulo" class="md-heading mt-3">Como o serviço é realizado</h2>
+                            <h2 id="como-titulo" class="md-heading">Como o serviço é realizado</h2>
                         </header>
                         <p class="mt-6 text-base leading-relaxed text-md-text-secondary sm:text-lg" data-aos="fade-up"
                             data-aos-delay="60">
@@ -113,9 +105,9 @@
                         data-aos-delay="90">
                         <div class="grid gap-5">
                             {{-- Cuidados: informação honesta merece destaque visual, não rodapé --}}
-                            <div class="rounded-2xl border border-md-gold-border bg-md-gold-soft/50 p-5 sm:p-6">
+                            <div class="rounded-lg border border-md-cyan-border bg-md-cyan-soft/50 p-5 sm:p-6">
                                 <div class="flex items-center gap-3">
-                                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-md-gold text-white"
+                                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-md-cyan text-white"
                                         aria-hidden="true">
                                         <i class="fa-solid fa-triangle-exclamation text-sm"></i>
                                     </span>
@@ -164,8 +156,7 @@
         <section class="md-section" aria-labelledby="relacionados-titulo">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <header class="mx-auto max-w-2xl text-center" data-aos="fade-up">
-                    <p class="md-label">Continue explorando</p>
-                    <h2 id="relacionados-titulo" class="md-heading mt-3">Serviços relacionados</h2>
+                    <h2 id="relacionados-titulo" class="md-heading">Serviços relacionados</h2>
                 </header>
                 <ul class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-3" role="list">
                     @foreach ($relatedServices as $related)
@@ -177,22 +168,21 @@
                                     {{ $related['short_name'] }}
                                 </h3>
                                 <p class="mt-2 flex-1 text-sm leading-relaxed text-md-text-secondary">
-                                    {{ \Illuminate\Support\Str::limit($related['intro'], 90) }}
+                                    {{ \Illuminate\Support\Str::words($related['intro'], 14) }}
                                 </p>
-                                <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-md-gold-dark">
+                                <span class="mt-4 text-sm font-semibold text-md-cyan">
                                     Ver serviço
-                                    <span aria-hidden="true">→</span>
                                 </span>
                             </a>
                         </li>
                     @endforeach
                 </ul>
                 <p class="mt-10 text-center text-sm text-md-text-muted" data-aos="fade-up">
-                    <a href="{{ route('servicos') }}" class="font-semibold text-md-gold-dark hover:text-md-text">Ver todos os pacotes</a>
+                    <a href="{{ route('servicos') }}" class="font-semibold text-md-cyan-dark hover:text-md-text">Ver todos os pacotes</a>
                     <span class="mx-2 text-md-border" aria-hidden="true">·</span>
-                    <a href="{{ route('home') }}#avaliacoes" class="font-semibold text-md-gold-dark hover:text-md-text">Avaliações dos clientes</a>
+                    <a href="{{ route('home') }}#avaliacoes" class="font-semibold text-md-cyan-dark hover:text-md-text">Avaliações dos clientes</a>
                     <span class="mx-2 text-md-border" aria-hidden="true">·</span>
-                    <a href="{{ route('politicas') }}" class="font-semibold text-md-gold-dark hover:text-md-text">Políticas de atendimento</a>
+                    <a href="{{ route('politicas') }}" class="font-semibold text-md-cyan-dark hover:text-md-text">Políticas de atendimento</a>
                 </p>
             </div>
         </section>
@@ -211,7 +201,7 @@
                     @include('partials.whatsapp-cta', [
                         'message' => $waMsg,
                         'label' => 'Agendar atendimento pelo WhatsApp',
-                        'class' => 'md-btn-whatsapp min-h-[3.25rem] rounded-2xl px-8 py-4 text-base',
+                        'class' => 'md-btn-whatsapp min-h-[3.25rem] rounded-lg px-8 py-4 text-base',
                     ])
                 </div>
             </div>

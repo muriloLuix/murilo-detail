@@ -6,13 +6,13 @@
     $destaque = $package['destaque'] ?? false;
 @endphp
 <article id="{{ $package['id'] }}" @class([
-    'pricing-plan group relative flex h-full flex-col overflow-hidden rounded-2xl border transition duration-300 ease-out',
-    'border-md-border bg-md-surface hover:border-md-gold/35' => !$destaque,
-    'pricing-plan--featured border-md-gold/40 bg-md-surface ring-1 ring-md-gold/20 lg:-mt-1 lg:mb-1' =>
+    'pricing-plan group relative flex h-full flex-col overflow-hidden rounded-lg border transition duration-300 ease-out',
+    'border-md-border bg-md-surface hover:border-md-cyan/35' => !$destaque,
+    'pricing-plan--featured border-md-cyan/40 bg-md-surface ring-1 ring-md-cyan/20 lg:-mt-1 lg:mb-1' =>
         $destaque,
 ])>
     @if ($destaque)
-        <div class="absolute inset-x-0 top-0 z-20 h-px bg-md-gold/70" aria-hidden="true"></div>
+        <div class="absolute inset-x-0 top-0 z-20 h-px bg-md-cyan/70" aria-hidden="true"></div>
     @endif
 
     <div class="relative aspect-[3/2] shrink-0 overflow-hidden">
@@ -23,7 +23,7 @@
             aria-hidden="true"></div>
         @if ($destaque && !empty($package['badge']))
             <span
-                class="absolute left-4 top-4 rounded-full border border-md-gold-border bg-md-gold-soft px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-md-gold-ink backdrop-blur-sm">
+                class="absolute left-4 top-4 rounded-full border border-md-cyan-border bg-md-cyan-soft px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-md-cyan-ink backdrop-blur-sm">
                 {{ $package['badge'] }}
             </span>
         @endif
@@ -42,7 +42,7 @@
                 <div>
                     <dt class="text-[0.65rem] font-medium uppercase tracking-[0.14em] text-md-text-muted">{{ $preco['label'] }}
                     </dt>
-                    <dd class="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold tabular-nums text-md-gold-dark">
+                    <dd class="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold tabular-nums text-md-cyan-dark">
                         R$&nbsp;{{ $preco['valor'] }}
                     </dd>
                 </div>
@@ -54,7 +54,7 @@
             <ul class="mt-3 grid gap-2 sm:grid-cols-1" role="list">
                 @foreach ($package['inclui'] as $item)
                     <li class="flex gap-2.5 text-sm leading-snug text-md-text-secondary">
-                        <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-md-gold" aria-hidden="true"></span>
+                        <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-md-cyan" aria-hidden="true"></span>
                         <span>{{ $item }}</span>
                     </li>
                 @endforeach
@@ -69,8 +69,8 @@
 
             <a href="{{ $waBase }}{{ rawurlencode($package['wa_msg']) }}" target="_blank" rel="noopener noreferrer"
                 class="md-btn-whatsapp w-full rounded-xl px-5 py-3"
-                aria-label="Agendar {{ $package['nome'] }} pelo WhatsApp">
-                <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
+                aria-label="Agendar no WhatsApp — {{ $package['nome'] }}">
+                <i class="fa-brands fa-whatsapp text-base text-md-whatsapp" aria-hidden="true"></i>
                 Agendar no WhatsApp
             </a>
         </footer>

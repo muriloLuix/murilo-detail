@@ -9,7 +9,7 @@ return [
             'id' => 'pacote-essencial',
             'nome' => 'Pacote Essencial',
             'destaque' => false,
-            'imagem' => 'images/servicos/pacoteEssencial.png',
+            'imagem' => 'images/servicos/pacoteEssencial.webp',
             'subtitulo' => 'Manutenção prática para o dia a dia com visual limpo e acabamento bem feito.',
             'precos' => [
                 ['label' => 'Sedã', 'valor' => 100],
@@ -36,7 +36,7 @@ return [
             'nome' => 'Pacote Completo',
             'destaque' => true,
             'badge' => 'Mais escolhido',
-            'imagem' => 'images/servicos/pacoteCompleto.png',
+            'imagem' => 'images/servicos/pacoteCompleto.webp',
             'subtitulo' => 'Detalhamento interno mais profundo com acabamento superior e atenção aos detalhes.',
             'precos' => [
                 ['label' => 'Sedã', 'valor' => 180],
@@ -60,7 +60,7 @@ return [
             'id' => 'pacote-premium',
             'nome' => 'Pacote Premium',
             'destaque' => false,
-            'imagem' => 'images/servicos/pacotePremium.png',
+            'imagem' => 'images/servicos/pacotePremium.webp',
             'subtitulo' => 'Mais tempo de serviço, acabamento refinado e foco total nos detalhes do veículo.',
             'precos' => [
                 ['label' => 'Sedã', 'valor' => 280],

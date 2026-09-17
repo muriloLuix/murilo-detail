@@ -4,6 +4,9 @@
 @section('meta_description',
     'Pacotes de estética automotiva em Curitiba: Pacote Essencial, Pacote Completo e Pacote Premium. Valores para sedã e SUV. Agende pelo WhatsApp.')
 @section('canonical', absolute_url('/servicos'))
+@section('og_title', 'Serviços de estética automotiva e lavagem detalhada em Curitiba | Murilo Detail')
+@section('og_description',
+    'Pacotes de estética automotiva em Curitiba: Pacote Essencial, Pacote Completo e Pacote Premium. Valores para sedã e SUV. Agende pelo WhatsApp.')
 
 @push('jsonld')
     @include('partials.jsonld-page', [
@@ -22,7 +25,6 @@
     @endphp
 
     <section class="md-page-hero py-12 sm:py-16" aria-labelledby="servicos-pagina-titulo">
-        <div class="md-page-hero-glow" aria-hidden="true"></div>
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             @include('partials.breadcrumb', [
                 'items' => [
@@ -32,9 +34,8 @@
             ])
 
             <div class="mx-auto mt-8 max-w-3xl text-center" data-aos="fade-up">
-                <p class="md-label">Murilo Detail</p>
                 <h1 id="servicos-pagina-titulo"
-                    class="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl">
+                    class="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl">
                     Pacotes de estética automotiva
                 </h1>
                 <p class="md-lead mt-4">
@@ -54,6 +55,10 @@
         'heading' => 'Conheça nossos planos',
         'lead' => 'Lavagem detalhada com capricho artesanal — escolha o nível de cuidado e combine adicionais se precisar.',
     ])
+
+    @include('partials.quote-simulator')
+
+    @include('partials.maintenance-plans')
 
     @include('partials.service-links')
 
@@ -94,8 +99,8 @@
                         <p class="mx-auto mt-2 max-w-md text-sm text-md-text-muted">Orçamento final confirmado pelo WhatsApp</p>
                         <a href="{{ $waBase }}{{ rawurlencode('Oi! Quero agendar um serviço. Meu bairro: ____. Carro: ____. Qual pacote me recomenda?') }}"
                             target="_blank" rel="noopener noreferrer"
-                            class="md-btn-whatsapp mt-6 w-full rounded-2xl px-7 py-3.5 sm:w-auto">
-                            <i class="fa-brands fa-whatsapp text-lg text-white" aria-hidden="true"></i>
+                            class="md-btn-whatsapp mt-6 w-full rounded-lg px-7 py-3.5 sm:w-auto">
+                            <i class="fa-brands fa-whatsapp text-lg text-md-whatsapp" aria-hidden="true"></i>
                             Chamar no WhatsApp
                         </a>
                     </div>

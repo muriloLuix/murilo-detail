@@ -8,8 +8,7 @@
     data-quote-simulator data-wa-number="{{ $waNumber }}">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header class="mx-auto max-w-2xl text-center" data-aos="fade-up">
-            <p class="md-label">Simulador</p>
-            <h2 id="orcamento-titulo" class="md-heading mt-3">Monte uma estimativa para o seu veículo</h2>
+            <h2 id="orcamento-titulo" class="md-heading">Monte uma estimativa para o seu veículo</h2>
             <p class="md-lead mt-4">
                 Selecione as características do carro e os cuidados desejados. No final, envie os dados diretamente pelo
                 WhatsApp.
@@ -48,9 +47,9 @@
                             'large' => 'Van ou veículo de grande porte',
                         ] as $value => $label)
                             <label
-                                class="flex min-h-[2.75rem] cursor-pointer items-center gap-3 rounded-xl border border-md-border bg-md-surface px-3 py-2.5 text-sm text-md-text-secondary transition hover:border-md-gold/35 has-[:checked]:border-md-gold/50 has-[:checked]:bg-md-gold-soft/40">
+                                class="flex min-h-[2.75rem] cursor-pointer items-center gap-3 rounded-xl border border-md-border bg-md-surface px-3 py-2.5 text-sm text-md-text-secondary transition hover:border-md-cyan/35 has-[:checked]:border-md-cyan/50 has-[:checked]:bg-md-cyan-soft/40">
                                 <input type="radio" name="vehicle_type" value="{{ $value }}"
-                                    class="h-4 w-4 accent-md-gold-dark" data-quote-field="vehicle_type" required
+                                    class="h-4 w-4 accent-md-cyan-dark" data-quote-field="vehicle_type" required
                                     @checked($value === 'sedan') />
                                 <span>{{ $label }}</span>
                             </label>
@@ -88,9 +87,9 @@
                             'avaliacao' => 'Necessita avaliação por fotos',
                         ] as $value => $label)
                             <label
-                                class="flex min-h-[2.75rem] cursor-pointer items-center gap-3 rounded-xl border border-md-border bg-md-surface px-3 py-2.5 text-sm text-md-text-secondary transition hover:border-md-gold/35 has-[:checked]:border-md-gold/50 has-[:checked]:bg-md-gold-soft/40">
+                                class="flex min-h-[2.75rem] cursor-pointer items-center gap-3 rounded-xl border border-md-border bg-md-surface px-3 py-2.5 text-sm text-md-text-secondary transition hover:border-md-cyan/35 has-[:checked]:border-md-cyan/50 has-[:checked]:bg-md-cyan-soft/40">
                                 <input type="radio" name="condition" value="{{ $value }}"
-                                    data-quote-field="condition" class="h-4 w-4 accent-md-gold-dark" required
+                                    data-quote-field="condition" class="h-4 w-4 accent-md-cyan-dark" required
                                     @checked($value === 'manutencao') />
                                 <span>{{ $label }}</span>
                             </label>
@@ -108,10 +107,10 @@
                                 $extraId = \Illuminate\Support\Str::slug($extra['nome']);
                             @endphp
                             <label
-                                class="flex min-h-[2.75rem] cursor-pointer items-start gap-3 rounded-xl border border-md-border bg-md-surface px-3 py-2.5 text-sm text-md-text-secondary transition hover:border-md-gold/35 has-[:checked]:border-md-gold/40 has-[:checked]:bg-md-surface-hover">
+                                class="flex min-h-[2.75rem] cursor-pointer items-start gap-3 rounded-xl border border-md-border bg-md-surface px-3 py-2.5 text-sm text-md-text-secondary transition hover:border-md-cyan/35 has-[:checked]:border-md-cyan/40 has-[:checked]:bg-md-surface-hover">
                                 <input type="checkbox" name="extras[]" value="{{ $extra['nome'] }}"
                                     data-quote-extra data-extra-value="{{ $extra['valor'] }}"
-                                    class="mt-0.5 h-4 w-4 accent-md-gold-dark" />
+                                    class="mt-0.5 h-4 w-4 accent-md-cyan-dark" />
                                 <span>
                                     <span class="block font-medium text-md-text">{{ $extra['nome'] }}</span>
                                     <span class="block text-xs text-md-text-muted">{{ $extra['valor'] }}</span>
@@ -125,15 +124,15 @@
                     <legend class="text-sm font-semibold text-md-text">Local do atendimento</legend>
                     <div class="mt-3 grid gap-2">
                         <label
-                            class="flex min-h-[2.75rem] cursor-pointer items-center gap-3 rounded-xl border border-md-border bg-md-surface px-3 py-2.5 text-sm text-md-text-secondary transition hover:border-md-gold/35 has-[:checked]:border-md-gold/50 has-[:checked]:bg-md-gold-soft/40">
+                            class="flex min-h-[2.75rem] cursor-pointer items-center gap-3 rounded-xl border border-md-border bg-md-surface px-3 py-2.5 text-sm text-md-text-secondary transition hover:border-md-cyan/35 has-[:checked]:border-md-cyan/50 has-[:checked]:bg-md-cyan-soft/40">
                             <input type="radio" name="location" value="espaco" data-quote-field="location"
-                                class="h-4 w-4 accent-md-gold-dark" checked />
+                                class="h-4 w-4 accent-md-cyan-dark" checked />
                             <span>Espaço da Murilo Detail</span>
                         </label>
                         <label
-                            class="flex min-h-[2.75rem] cursor-pointer items-center gap-3 rounded-xl border border-md-border bg-md-surface px-3 py-2.5 text-sm text-md-text-secondary transition hover:border-md-gold/35 has-[:checked]:border-md-gold/50 has-[:checked]:bg-md-gold-soft/40">
+                            class="flex min-h-[2.75rem] cursor-pointer items-center gap-3 rounded-xl border border-md-border bg-md-surface px-3 py-2.5 text-sm text-md-text-secondary transition hover:border-md-cyan/35 has-[:checked]:border-md-cyan/50 has-[:checked]:bg-md-cyan-soft/40">
                             <input type="radio" name="location" value="delivery" data-quote-field="location"
-                                class="h-4 w-4 accent-md-gold-dark" />
+                                class="h-4 w-4 accent-md-cyan-dark" />
                             <span>Atendimento com deslocamento (busca e entrega)</span>
                         </label>
                     </div>
@@ -172,13 +171,13 @@
                     sujeira e dos serviços necessários.
                     Consulte também as
                     <a href="{{ route('politicas') }}"
-                        class="font-semibold text-md-gold-dark underline-offset-2 hover:underline">políticas de
+                        class="font-semibold text-md-cyan-dark underline-offset-2 hover:underline">políticas de
                         atendimento</a>.
                 </p>
 
                 <button type="submit" data-quote-submit
-                    class="md-btn-whatsapp w-full cursor-pointer rounded-2xl px-6 py-3.5 text-base">
-                    <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
+                    class="md-btn-whatsapp w-full cursor-pointer rounded-lg px-6 py-3.5 text-base">
+                    <i class="fa-brands fa-whatsapp text-lg text-md-whatsapp" aria-hidden="true"></i>
                     Atualizar estimativa
                 </button>
             </form>
@@ -187,8 +186,7 @@
                 <div data-quote-summary
                     class="md-card-lg space-y-5 border-md-border p-5 sm:p-7 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
                     <div>
-                        <p class="md-label">Resumo</p>
-                        <h3 class="mt-2 font-[family-name:var(--font-display)] text-xl font-bold text-md-text">
+                        <h3 class="font-[family-name:var(--font-display)] text-xl font-bold text-md-text">
                             Sua estimativa
                         </h3>
                         <p class="mt-2 text-sm text-md-text-muted">
@@ -203,8 +201,8 @@
                         </div>
                     </dl>
 
-                    <div class="rounded-2xl border border-md-gold-border bg-md-gold-soft/50 px-4 py-3">
-                        <p class="text-xs font-semibold uppercase tracking-wide text-md-gold-ink">Estimativa</p>
+                    <div class="rounded-lg border border-md-cyan-border bg-md-cyan-soft/50 px-4 py-3">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-md-cyan-ink">Estimativa</p>
                         <p class="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-md-text"
                             data-summary-estimate>
                             —
@@ -215,9 +213,9 @@
                     </div>
 
                     <a href="{{ wa_url() }}" target="_blank" rel="noopener noreferrer" data-quote-wa
-                        class="md-btn-whatsapp pointer-events-none w-full rounded-2xl px-6 py-3.5 text-base opacity-50"
-                        aria-disabled="true">
-                        <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
+                        class="md-btn-whatsapp pointer-events-none w-full rounded-lg px-6 py-3.5 text-base opacity-50"
+                        aria-disabled="true" tabindex="-1">
+                        <i class="fa-brands fa-whatsapp text-lg text-md-whatsapp" aria-hidden="true"></i>
                         Enviar simulação pelo WhatsApp
                     </a>
                 </div>

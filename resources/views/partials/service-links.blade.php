@@ -19,17 +19,16 @@
             @foreach ($services as $item)
                 <li data-aos="fade-up" data-aos-delay="{{ min($loop->index * 60, 180) }}">
                     <a href="{{ route('servicos.show', $item['slug']) }}"
-                        class="group flex h-full flex-col rounded-2xl border border-md-border bg-md-surface p-5 shadow-[var(--shadow-soft)] transition duration-300 hover:-translate-y-0.5 hover:border-md-gold/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50 sm:p-6"
+                        class="group flex h-full flex-col rounded-lg border border-md-border bg-md-surface p-5 shadow-[var(--shadow-soft)] transition duration-300 hover:-translate-y-0.5 hover:border-md-cyan/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-cyan/50 sm:p-6"
                         aria-label="Conheça {{ $item['name'] }} em Curitiba">
                         <h3 class="font-[family-name:var(--font-display)] text-lg font-bold text-md-text">
                             {{ $item['short_name'] }}
                         </h3>
                         <p class="mt-2 flex-1 text-sm leading-relaxed text-md-text-secondary">
-                            {{ \Illuminate\Support\Str::limit($item['intro'], 110) }}
+                            {{ \Illuminate\Support\Str::words($item['intro'], 18) }}
                         </p>
-                        <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-md-gold-dark">
+                        <span class="mt-4 text-sm font-semibold text-md-cyan">
                             Ver detalhes
-                            <span aria-hidden="true" class="transition group-hover:translate-x-0.5">→</span>
                         </span>
                     </a>
                 </li>

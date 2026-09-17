@@ -18,7 +18,7 @@
         $twitterTitle = trim($__env->yieldContent('twitter_title', $ogTitle));
         $twitterDescription = trim($__env->yieldContent('twitter_description', $ogDescription));
         $robots = trim($__env->yieldContent('robots', $seo['robots'] ?? 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'));
-        $themeColor = $seo['theme_color'] ?? '#f7f5f0';
+        $themeColor = $seo['theme_color'] ?? '#f4f5f6';
         $author = $seo['author'] ?? business('name');
     @endphp
 
@@ -50,11 +50,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Montserrat:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
         rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript>
         <link
-            href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Montserrat:wght@400;500;600&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
             rel="stylesheet" />
     </noscript>
 
@@ -72,9 +72,9 @@
 </head>
 
 <body
-    class="bg-md-bg font-sans text-md-text antialiased opacity-0 transition-opacity duration-500 ease-out motion-reduce:opacity-100 motion-reduce:transition-none selection:bg-md-gold-soft selection:text-md-gold-ink">
+    class="bg-md-bg font-sans text-md-text antialiased opacity-0 transition-opacity duration-500 ease-out motion-reduce:opacity-100 motion-reduce:transition-none selection:bg-md-cyan-soft selection:text-md-cyan-ink">
     <a href="#conteudo-principal"
-        class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-md-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-md-text focus:shadow-lg focus:outline focus:outline-2 focus:outline-md-gold">
+        class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-md-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-md-text focus:shadow-lg focus:outline focus:outline-2 focus:outline-md-cyan">
         Ir para o conteúdo principal
     </a>
     @include('partials.site-header')

@@ -4,6 +4,10 @@
 @section('meta_description',
     'Conheça o Murilo Detail: mais de 5 anos com carros, estética automotiva em Curitiba, lavagem detalhada no Novo Mundo com Vonixx, atendimento direto e estrutura coberta. Chame no WhatsApp.')
 @section('canonical', absolute_url('/sobre'))
+@section('og_title', 'Sobre Murilo Detail | Estética automotiva e lavagem detalhada em Curitiba')
+@section('og_description',
+    'Conheça o Murilo Detail: mais de 5 anos com carros, estética automotiva em Curitiba, lavagem detalhada no Novo Mundo com Vonixx, atendimento direto e estrutura coberta.')
+@section('og_image', business_asset_url('images/sobre/muriloLavandoCarro.webp'))
 
 @push('jsonld')
     @include('partials.jsonld-page', [
@@ -21,11 +25,10 @@
         $waUrl = wa_url(
             'Oi! Conheci a página “Sobre” e quero um orçamento de lavagem detalhada / estética automotiva em Curitiba. ',
         );
-        $imgMuriloTrabalhando = asset('images/sobre/muriloLavandoCarro.png');
+        $imgMuriloTrabalhando = asset('images/sobre/muriloLavandoCarro.webp');
     @endphp
 
     <section class="md-page-hero py-12 sm:py-16" aria-labelledby="sobre-hero-titulo">
-        <div class="md-page-hero-glow" aria-hidden="true"></div>
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             @include('partials.breadcrumb', [
                 'items' => [
@@ -35,12 +38,8 @@
             ])
 
             <div class="mx-auto mt-8 max-w-3xl text-center lg:max-w-4xl" data-aos="fade-up">
-                <p class="md-badge">
-                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-md-gold"></span>
-                    Estética automotiva Curitiba • lavagem detalhada de verdade
-                </p>
                 <h1 id="sobre-hero-titulo"
-                    class="mt-6 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl lg:text-[2.65rem] lg:leading-tight">
+                    class="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl lg:text-[2.65rem] lg:leading-tight">
                     Sobre Murilo Detail
                 </h1>
                 <p class="mt-5 text-base leading-relaxed text-md-text-secondary sm:text-lg">
@@ -54,9 +53,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
                 <div class="relative order-2 mx-auto w-full max-w-[280px] sm:max-w-[320px] lg:order-none lg:mx-0 lg:max-w-[360px] lg:justify-self-center"
-                    data-aos="zoom-in" data-aos-duration="750">
-                    <div class="pointer-events-none absolute -inset-3 rounded-3xl bg-md-gold-soft/70 blur-2xl"
-                        aria-hidden="true"></div>
+                    data-aos="zoom-in" data-aos-duration="500">
                     <figure class="md-hero-media relative">
                         <img src="{{ $imgMuriloTrabalhando }}" width="720" height="960"
                             alt="Murilo realizando estética automotiva na Murilo Detail"
@@ -68,7 +65,7 @@
                         class="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-md-text sm:text-3xl">
                         Quem está por trás do trabalho
                     </h2>
-                    <p class="mt-3 text-sm font-medium uppercase tracking-wide text-md-gold-dark">
+                    <p class="mt-3 text-sm font-medium uppercase tracking-wide text-md-cyan-dark">
                         Murilo • mais de 5 anos com carros
                     </p>
                     <div class="mt-6 space-y-4 text-base leading-relaxed text-md-text-secondary">
@@ -204,8 +201,7 @@
                 <div
                     class="md-card p-6 sm:p-8 lg:max-w-md lg:justify-self-end"
                     data-aos="fade-up" data-aos-delay="90">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-md-gold-dark">Resumo</p>
-                    <p class="mt-3 text-sm leading-relaxed text-md-text-secondary">
+                    <p class="text-sm leading-relaxed text-md-text-secondary">
                         <span class="md-text-strong">Espaço próprio</span> + <span class="md-text-strong">estrutura
                             coberta</span> = mais segurança para pintura e acabamentos, especialmente em lavagem detalhada
                         e etapas que pedem tempo.
@@ -224,7 +220,7 @@
                     Produtos que entram no seu carro
                 </h2>
                 <p class="mt-3 text-sm text-md-text-muted sm:text-base">
-                    Trabalho com linha <span class="font-medium text-md-gold-dark">Vonixx</span> — referência para quem leva
+                    Trabalho com linha <span class="font-medium text-md-cyan-dark">Vonixx</span> — referência para quem leva
                     estética automotiva a sério, com química adequada para cada superfície.
                 </p>
             </header>
@@ -240,7 +236,7 @@
                         <li
                             class="md-card flex gap-3 p-4 sm:items-start"
                             data-aos="fade-up" data-aos-delay="{{ min($loop->index * 70, 210) }}">
-                            <i class="fa-solid fa-flask mt-0.5 shrink-0 text-sm text-md-gold-dark" aria-hidden="true"></i>
+                            <i class="fa-solid fa-flask mt-0.5 shrink-0 text-sm text-md-cyan-dark" aria-hidden="true"></i>
                             <div>
                                 <p class="font-medium text-md-text">{{ $nome }}</p>
                                 <p class="mt-1 text-sm leading-relaxed text-md-text-muted">{{ $desc }}</p>
@@ -258,7 +254,7 @@
     <section class="md-section-alt" aria-labelledby="sobre-diferencial-titulo">
         <div class="mx-auto max-w-3xl px-4 sm:px-6">
             <h2 id="sobre-diferencial-titulo" class="sr-only">Por que escolher o Murilo Detail</h2>
-            <div class="md-card rounded-2xl border-md-gold/30 px-6 py-8 sm:px-8 sm:py-10" data-aos="fade-up">
+            <div class="md-card rounded-lg border-md-cyan/30 px-6 py-8 sm:px-8 sm:py-10" data-aos="fade-up">
                 <p class="text-center font-[family-name:var(--font-display)] text-lg font-semibold text-md-text sm:text-xl">
                     Capricho, atenção e transparência
                 </p>
@@ -322,11 +318,10 @@
                 Me chama no WhatsApp — falo de valores, tempo e o melhor pacote para o seu caso.
             </p>
             <a href="{{ $waUrl }}"
-                class="md-btn-whatsapp mt-8 w-full rounded-2xl px-8 py-4 text-base sm:w-auto sm:min-w-[17rem]"
+                class="md-btn-whatsapp mt-8 w-full rounded-lg px-8 py-4 text-base sm:w-auto sm:min-w-[17rem]"
                 aria-label="Chamar no WhatsApp para orçamento">
-                <i class="fa-brands fa-whatsapp text-xl text-white" aria-hidden="true"></i>
+                <i class="fa-brands fa-whatsapp text-xl text-md-whatsapp" aria-hidden="true"></i>
                 Chamar no WhatsApp
-                <span aria-hidden="true">→</span>
             </a>
         </div>
     </section>

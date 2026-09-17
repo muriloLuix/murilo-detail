@@ -1,8 +1,16 @@
 {
   "rating": 5,
-  "reviewCount": 1,
+  "reviewCount": 2,
   "googleMapsUrl": "https://maps.app.goo.gl/cr4g9KBfDzdhNpbDA",
   "reviews": [
+    {
+      "author": "Marcelo Jaboinski",
+      "authorPhoto": "",
+      "rating": 5,
+      "text": "Ótimo profissional",
+      "relativeDate": "há 1 semana",
+      "publishedAt": ""
+    },
     {
       "author": "Vitor Pedroso",
       "authorPhoto": "",

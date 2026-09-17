@@ -38,7 +38,7 @@ function createReviewCard(review) {
   } else {
     const avatar = document.createElement('span');
     avatar.className =
-      'flex h-10 w-10 items-center justify-center rounded-full bg-md-gold-soft text-sm font-semibold text-md-gold-dark';
+      'flex h-10 w-10 items-center justify-center rounded-full bg-md-cyan-soft text-sm font-semibold text-md-cyan-dark';
     avatar.textContent = (review.author || 'C').charAt(0).toUpperCase();
     avatar.setAttribute('aria-hidden', 'true');
     header.appendChild(avatar);
@@ -62,7 +62,7 @@ function createReviewCard(review) {
 
   if (review.rating != null) {
     const ratingWrap = document.createElement('div');
-    ratingWrap.className = 'mt-3 flex items-center gap-2 text-md-gold-dark';
+    ratingWrap.className = 'mt-3 flex items-center gap-2 text-md-cyan-dark';
     ratingWrap.innerHTML = starsHtml(review.rating);
     const sr = document.createElement('span');
     sr.className = 'sr-only';
@@ -83,7 +83,7 @@ function createReviewCard(review) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className =
-        'mt-3 text-left text-sm font-semibold text-md-gold-dark underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50';
+        'mt-3 text-left text-sm font-semibold text-md-cyan-dark underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-cyan/50';
       btn.textContent = 'Ler avaliação completa';
       btn.addEventListener('click', () => {
         p.textContent = text;

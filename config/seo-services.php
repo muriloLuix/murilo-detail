@@ -45,7 +45,7 @@ return [
             ],
         ],
         'wa_message' => 'Olá! Quero orçar lavagem detalhada em Curitiba. Meu bairro: ____. Carro: ____.',
-        'image' => 'images/servicos/pacoteCompleto.png',
+        'image' => 'images/servicos/pacoteCompleto.webp',
         'image_alt' => 'Lavagem detalhada automotiva realizada pela Murilo Detail em Curitiba',
     ],
 
@@ -88,7 +88,7 @@ return [
             ],
         ],
         'wa_message' => 'Olá! Quero orçar higienização interna automotiva em Curitiba. Meu bairro: ____. Carro: ____.',
-        'image' => 'images/servicos/pacotePremium.png',
+        'image' => 'images/servicos/pacotePremium.webp',
         'image_alt' => 'Higienização interna automotiva pela Murilo Detail no Novo Mundo, Curitiba',
     ],
 
@@ -131,7 +131,7 @@ return [
             ],
         ],
         'wa_message' => 'Olá! Quero orçar proteção de pintura / aplicação de cera em Curitiba. Meu bairro: ____. Carro: ____.',
-        'image' => 'images/servicos/pacoteEssencial.png',
+        'image' => 'images/servicos/pacoteEssencial.webp',
         'image_alt' => 'Aplicação de cera e proteção de pintura automotiva em Curitiba — Murilo Detail',
     ],
 
@@ -174,7 +174,7 @@ return [
             ],
         ],
         'wa_message' => 'Olá! Quero orçar limpeza detalhada de motor em Curitiba. Meu bairro: ____. Carro: ____.',
-        'image' => 'images/resultados/chevette/antesDepoisMotorChevette.png',
+        'image' => 'images/resultados/chevette/antesDepoisMotorChevette.webp',
         'image_alt' => 'Limpeza detalhada de motor automotivo pela Murilo Detail em Curitiba',
     ],
 

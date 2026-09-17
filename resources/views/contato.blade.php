@@ -4,6 +4,9 @@
 @section('meta_description',
     'Entre em contato com a Murilo Detail em Curitiba: WhatsApp, localização, e formulário para orçamento e dúvidas. Atendimento direto.')
 @section('canonical', absolute_url('/contato'))
+@section('og_title', 'Contato | Estética automotiva em Curitiba — Murilo Detail')
+@section('og_description',
+    'Entre em contato com a Murilo Detail em Curitiba: WhatsApp, localização, e formulário para orçamento e dúvidas. Atendimento direto.')
 
 @push('jsonld')
     @include('partials.jsonld-page', [
@@ -31,8 +34,6 @@
     @endphp
 
     <section class="md-page-hero py-12 sm:py-16" aria-labelledby="contato-titulo">
-        <div class="md-page-hero-glow" aria-hidden="true"></div>
-
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             @include('partials.breadcrumb', [
                 'items' => [
@@ -42,9 +43,8 @@
             ])
 
             <div class="mx-auto mt-8 max-w-4xl text-center" data-aos="fade-up">
-                <p class="md-label">Contato</p>
                 <h1 id="contato-titulo"
-                    class="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl lg:text-[2.65rem] lg:leading-tight">
+                    class="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-md-text sm:text-4xl lg:text-[2.65rem] lg:leading-tight">
                     Fale direto comigo
                 </h1>
                 <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-md-text-secondary sm:text-lg">
@@ -53,10 +53,9 @@
 
                 <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
                     <a href="{{ $waBase }}{{ rawurlencode($waMsg) }}" target="_blank" rel="noopener noreferrer"
-                        class="md-btn-whatsapp w-full rounded-2xl px-8 py-4 text-base sm:w-auto sm:min-w-[18rem]">
-                        <i class="fa-brands fa-whatsapp text-xl text-white" aria-hidden="true"></i>
+                        class="md-btn-whatsapp w-full rounded-lg px-8 py-4 text-base sm:w-auto sm:min-w-[18rem]">
+                        <i class="fa-brands fa-whatsapp text-xl text-md-whatsapp" aria-hidden="true"></i>
                         Chamar no WhatsApp
-                        <span aria-hidden="true">→</span>
                     </a>
                     <p class="text-sm font-medium text-md-text-muted">Sem compromisso • Atendimento direto</p>
                 </div>
@@ -71,9 +70,7 @@
                     <h2 id="contato-info-titulo" class="sr-only">Informações de contato</h2>
 
                     <div class="md-card-lg p-7">
-                        <p class="md-label">Canais</p>
-
-                        <ul class="mt-6 grid gap-5" role="list">
+                        <ul class="grid gap-5" role="list">
                             <li class="flex gap-4">
                                 <span class="md-icon-tile mt-0.5 h-10 w-10 shrink-0"
                                     aria-hidden="true">
@@ -84,9 +81,8 @@
                                     <p class="mt-1 text-sm text-md-text-muted">{{ $telefoneTexto }}</p>
                                     <a href="{{ $waBase }}{{ rawurlencode($waMsg) }}" target="_blank"
                                         rel="noopener noreferrer"
-                                        class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-md-gold-dark transition hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-md-bg">
+                                        class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-md-cyan-dark transition hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-cyan/60 focus-visible:ring-offset-2 focus-visible:ring-offset-md-bg">
                                         Abrir conversa
-                                        <span aria-hidden="true">→</span>
                                     </a>
                                 </div>
                             </li>
@@ -101,9 +97,8 @@
                                         <p class="font-medium text-md-text">E-mail</p>
                                         <p class="mt-1 text-sm text-md-text-muted">{{ $emailTexto }}</p>
                                         <a href="mailto:{{ $emailTexto }}"
-                                            class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-md-gold-dark transition hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-md-bg">
+                                            class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-md-cyan-dark transition hover:text-md-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-cyan/60 focus-visible:ring-offset-2 focus-visible:ring-offset-md-bg">
                                             Enviar e-mail
-                                            <span aria-hidden="true">→</span>
                                         </a>
                                     </div>
                                 </li>
@@ -152,7 +147,7 @@
                             </ul>
                             <p class="mt-5 text-sm">
                                 <a href="{{ route('politicas') }}"
-                                    class="font-semibold text-md-gold-dark underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-gold/50">
+                                    class="font-semibold text-md-cyan-dark underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-cyan/50">
                                     Políticas de atendimento
                                 </a>
                             </p>
@@ -184,7 +179,7 @@
                             </p>
 
                             @if (session('contato_ok'))
-                                <div class="mt-6 rounded-2xl border border-emerald-900/10 bg-emerald-50 px-5 py-4">
+                                <div class="mt-6 rounded-lg border border-emerald-900/10 bg-emerald-50 px-5 py-4">
                                     <p class="text-sm font-semibold text-emerald-900">Mensagem enviada.</p>
                                     <p class="mt-1 text-sm text-emerald-800">Já recebi seu contato e vou responder o quanto antes.</p>
                                 </div>
@@ -251,13 +246,12 @@
                                 <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                                     <button type="submit" class="md-btn-primary min-h-[3.25rem] px-8 py-4 text-base">
                                         Enviar mensagem
-                                        <span aria-hidden="true">→</span>
                                     </button>
 
                                     <a href="{{ $waBase }}{{ rawurlencode($waMsg) }}" target="_blank"
                                         rel="noopener noreferrer"
-                                        class="md-btn-whatsapp rounded-2xl px-8 py-4 text-base">
-                                        <i class="fa-brands fa-whatsapp text-xl text-white" aria-hidden="true"></i>
+                                        class="md-btn-whatsapp rounded-lg px-8 py-4 text-base">
+                                        <i class="fa-brands fa-whatsapp text-xl text-md-whatsapp" aria-hidden="true"></i>
                                         Preferir WhatsApp
                                     </a>
                                 </div>

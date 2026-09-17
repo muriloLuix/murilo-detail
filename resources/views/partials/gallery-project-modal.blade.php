@@ -5,17 +5,17 @@
     <div data-gallery-project-backdrop class="absolute inset-0 bg-md-black/55 backdrop-blur-sm" aria-hidden="true"></div>
 
     <div data-gallery-project-panel
-        class="relative z-10 flex max-h-[min(92vh,880px)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-md-border bg-md-surface shadow-[var(--shadow-card)] sm:rounded-3xl">
+        class="relative z-10 flex max-h-[min(92vh,880px)] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-md-border bg-md-surface shadow-[var(--shadow-card)] sm:rounded-xl">
         <header
             class="flex shrink-0 items-center justify-between gap-4 border-b border-md-border-light bg-md-bg-soft px-4 py-4 sm:px-6">
             <div class="min-w-0">
-                <p class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-md-gold-dark">Projeto</p>
+                <p class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-md-cyan-dark">Projeto</p>
                 <h3 id="gallery-project-modal-title" data-gallery-project-title
                     class="truncate font-[family-name:var(--font-display)] text-xl font-bold tracking-tight text-md-text sm:text-2xl">
                 </h3>
             </div>
             <button type="button" data-gallery-project-close
-                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-md-border bg-md-surface text-lg text-md-text-secondary transition hover:bg-md-bg-warm focus:outline-none focus-visible:ring-2 focus-visible:ring-md-gold"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-md-border bg-md-surface text-lg text-md-text-secondary transition hover:bg-md-bg-warm focus:outline-none focus-visible:ring-2 focus-visible:ring-md-cyan"
                 aria-label="Fechar pasta">
                 <span aria-hidden="true">&times;</span>
             </button>
@@ -27,7 +27,7 @@
                     class="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
                     @foreach ($projeto['itens'] as $item)
                         <figure
-                            class="overflow-hidden rounded-2xl border border-md-border bg-md-surface shadow-[var(--shadow-soft)]">
+                            class="overflow-hidden rounded-lg border border-md-border bg-md-surface shadow-[var(--shadow-soft)]">
                             @if (($item['type'] ?? 'image') === 'video')
                                 <div class="relative aspect-[16/10] bg-md-black">
                                     <video controls playsinline preload="metadata"
